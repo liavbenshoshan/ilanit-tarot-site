@@ -240,6 +240,36 @@ h1{font:400 clamp(42px,12.5vw,54px)/1.04 var(--head);color:#fbf6ea;letter-spacin
 fbq('init','257140651303312');fbq('track','PageView');
 </script>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=257140651303312&ev=PageView&noscript=1" alt=""></noscript>
+<style>
+.sheet-bg{position:fixed;inset:0;z-index:90;background:rgb(10 6 24/.62);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .25s var(--ease)}
+.sheet-bg.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;inset-inline:0;inset-block-end:0;z-index:91;max-block-size:92svh;overflow:auto;margin-inline:auto;max-inline-size:520px;
+ padding:14px 22px calc(env(safe-area-inset-bottom) + 22px);border-radius:26px 26px 0 0;
+ background:radial-gradient(120% 80% at 50% 0%,#3a2a6e 0%,#24184a 45%,var(--night) 100%);border:1px solid rgb(233 213 154/.4);border-block-end:0;
+ box-shadow:0 -18px 50px rgb(0 0 0/.55);transform:translateY(105%);transition:transform .42s var(--spring);visibility:hidden}
+.sheet.on{transform:none;visibility:visible}
+.sheet .grab{inline-size:44px;block-size:5px;border-radius:9px;background:rgb(233 213 154/.45);margin:0 auto 12px}
+.sheet .x{position:absolute;inset-block-start:12px;inset-inline-end:12px;inline-size:44px;block-size:44px;border:0;border-radius:50%;background:rgb(255 255 255/.06);color:var(--lilac);font:400 26px/1 var(--body);cursor:pointer}
+.sheet h3{font:400 30px/1.1 var(--hand);color:var(--gold-hi);text-align:center;text-shadow:0 0 18px rgb(190 165 91/.35)}
+.sheet .why{font:400 16px/1.5 var(--body);color:rgb(246 241 255/.8);text-align:center;margin:8px auto 18px;max-inline-size:30ch}
+.sheet label.f{display:block;margin-block-end:12px}
+.sheet label.f span{display:block;font:600 15px/1 var(--body);color:var(--lilac);margin-block-end:7px}
+.sheet input[type=text],.sheet input[type=tel]{inline-size:100%;block-size:56px;border-radius:16px;border:1.5px solid rgb(233 213 154/.35);background:rgb(255 255 255/.06);
+ color:#fbf6ea;font:500 19px/1 var(--body);padding-inline:16px;outline:none;transition:border-color .15s,background .15s}
+.sheet input[type=tel]{direction:ltr;text-align:right;letter-spacing:.04em}
+.sheet input:focus{border-color:var(--gold-hi);background:rgb(255 255 255/.1)}
+.sheet input[aria-invalid=true]{border-color:#ff9db0}
+.sheet .err{display:block;min-block-size:18px;font:500 14px/1.3 var(--body);color:#ffb3c2;margin-block-start:5px}
+.sheet .ok{display:flex;gap:12px;align-items:flex-start;margin:6px 0 8px;padding:14px;border-radius:16px;background:rgb(255 255 255/.04);border:1px solid rgb(201 184 242/.22);cursor:pointer}
+.sheet .ok input{flex:none;inline-size:24px;block-size:24px;margin-block-start:2px;accent-color:var(--gold)}
+.sheet .ok b{display:block;font:700 16px/1.3 var(--body);color:#fbf6ea;margin-block-end:4px}
+.sheet .ok small{display:block;font:400 14px/1.45 var(--body);color:rgb(246 241 255/.72)}
+.sheet .pv{font:400 13px/1.4 var(--body);color:rgb(246 241 255/.6);text-align:center;margin:10px 0 14px}
+.sheet .pv a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.sheet .cta{inline-size:100%;border:0;cursor:pointer}
+.sheet .cta:active{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){.sheet,.sheet-bg{transition:none}}
+</style>
 </head>
 <body>
 <span class="draft">טיוטה</span>
@@ -395,13 +425,55 @@ fbq('init','257140651303312');fbq('track','PageView');
 
 <footer class="legal"><a href="/privacy.html">מדיניות פרטיות</a> · <a href="/terms.html">תנאי שימוש</a></footer>
 <style>.legal{text-align:center;font-size:13px;padding:18px 16px 120px;opacity:.75}.legal a{color:inherit;text-decoration:underline;text-underline-offset:3px}</style>
+<div class="sheet-bg" id="sheetBg"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetT">
+ <div class="grab"></div><button class="x" type="button" id="sheetX" aria-label="סגירה">×</button>
+ <h3 id="sheetT">רגע לפני הוואטסאפ</h3>
+ <p class="why">שם וטלפון, כדי שאוכל לחזור אלייך גם אם הוואטסאפ לא נפתח.</p>
+ <form id="lead" novalidate>
+  <label class="f"><span>השם שלך</span><input type="text" name="name" autocomplete="name" enterkeyhint="next" maxlength="60" required><i class="err" id="eName"></i></label>
+  <label class="f"><span>טלפון</span><input type="tel" name="phone" inputmode="tel" autocomplete="tel" enterkeyhint="done" maxlength="20" placeholder="050-1234567" required><i class="err" id="ePhone"></i></label>
+  <input type="text" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;inline-size:1px;block-size:1px;opacity:0">
+  <label class="ok"><input type="checkbox" name="consent"><span><b>כן, אפשר לשלוח לי עדכונים</b><small>מדי פעם אני שולחת בוואטסאפ תאריכים פנויים, מבצעים ותכנים חדשים. אלה הודעות פרסום, ולהסרה כותבים "הסר" בכל רגע.</small></span></label>
+  <p class="pv">הפרטים נשמרים לפי <a href="/privacy.html" target="_blank">מדיניות הפרטיות</a>.</p>
+  <button class="cta" type="submit"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg><span class="t">המשיכי לוואטסאפ</span></button>
+ </form>
+</div>
 <div class="bar" id="bar"><a class="cta" data-wa href="#"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg><span class="t">כתבי לי בוואטסאפ</span></a></div>
 <script>
 const Q=new URLSearchParams(location.search), v=Q.get('v')==='b'?'ב':'א', STATIC=Q.has('static');
 const msg=v==='א'?'היי אילנית, הגעתי מהדף. אני רוצה לקבוע פגישה של שעה. (א)':'היי אילנית, הגעתי מהדף. אני רוצה לשמוע איך זה עובד ולקבוע פגישה. (ב)';
 const href='https://wa.me/972543030317?text='+encodeURIComponent(msg);
 const V=v==='א'?'a':'b';const T=(n,p)=>{try{window.fbq&&fbq('trackCustom',n,Object.assign({variant:V},p||{}))}catch(_){}};
-document.querySelectorAll('[data-wa]').forEach(a=>{a.href=href;a.addEventListener('click',e=>{e.preventDefault();const s=a.closest('[data-sec]');const pos=a.closest('#bar')?'sticky_bar':(s?s.dataset.sec:'other');try{window.fbq&&fbq('track','Contact',{content_name:'whatsapp_'+pos,variant:V})}catch(_){};T('WhatsAppClick',{position:pos});a.querySelector('.t').textContent='✓ פותחת וואטסאפ…';navigator.vibrate?.(12);setTimeout(()=>location.href=href,380)})});
+const ENDPOINT="https://oyklxpakfktvkakrenaj.supabase.co/functions/v1/lp-lead", ENDPOINT_HEADERS={};
+const sheet=document.getElementById('sheet'),bg=document.getElementById('sheetBg'),form=document.getElementById('lead');
+let pos='other',btn=null,lastFocus=null;
+const goWA=(p)=>{try{window.fbq&&fbq('track','Contact',{content_name:'whatsapp_'+p,variant:V})}catch(_){};T('WhatsAppClick',{position:p});setTimeout(()=>location.href=href,380)};
+const openSheet=()=>{lastFocus=document.activeElement;sheet.classList.add('on');bg.classList.add('on');document.documentElement.style.overflow='hidden';T('FormOpen',{position:pos});setTimeout(()=>form.name.focus({preventScroll:true}),350)};
+const closeSheet=()=>{sheet.classList.remove('on');bg.classList.remove('on');document.documentElement.style.overflow='';lastFocus&&lastFocus.focus?.({preventScroll:true})};
+document.getElementById('sheetX').onclick=closeSheet;bg.onclick=closeSheet;addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet.classList.contains('on'))closeSheet()});
+document.querySelectorAll('[data-wa]').forEach(a=>{a.href=href;a.addEventListener('click',e=>{e.preventDefault();const s=a.closest('[data-sec]');pos=a.closest('#bar')?'sticky_bar':(s?s.dataset.sec:'other');btn=a;navigator.vibrate?.(8);
+ if(sessionStorage.getItem('lead_sent')){a.querySelector('.t').textContent='✓ פותחת וואטסאפ…';goWA(pos);return}
+ openSheet()})});
+const normPhone=v=>{let d=(v||'').replace(/\D/g,'');if(d.startsWith('972'))d='0'+d.slice(3);return d};
+const okPhone=d=>/^05\d{8}$/.test(d);
+form.addEventListener('submit',e=>{e.preventDefault();
+ const name=form.name.value.trim(),phone=normPhone(form.phone.value);let bad=false;
+ const set=(inp,el,msg)=>{inp.setAttribute('aria-invalid',msg?'true':'false');el.textContent=msg||'';if(msg&&!bad){bad=true;inp.focus()}};
+ set(form.name,document.getElementById('eName'),name.length<2?'צריך שם, אפילו שם פרטי.':'');
+ set(form.phone,document.getElementById('ePhone'),okPhone(phone)?'':'צריך מספר נייד, למשל 0521234567');
+ if(bad){T('FormError',{position:pos});navigator.vibrate?.([10,40,10]);return}
+ const consent=form.consent.checked,Qs=new URLSearchParams(location.search),utm={};['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid'].forEach(k=>{if(Qs.get(k))utm[k]=Qs.get(k)});
+ const eid='lp_'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+ const payload={name,phone,hp:form.hp.value,marketing_consent:consent,consent_text:'מדי פעם אני שולחת בוואטסאפ תאריכים פנויים, מבצעים ותכנים חדשים. אלה הודעות פרסום, ולהסרה כותבים "הסר" בכל רגע.',variant:V,position:pos,page:location.origin+location.pathname,utm,event_id:eid,ts:new Date().toISOString()};
+ const sendBtn=form.querySelector('.cta');sendBtn.disabled=true;form.querySelector('.cta .t').textContent='שולחת…';
+ const post=ENDPOINT?Promise.race([fetch(ENDPOINT,{method:'POST',keepalive:true,mode:'cors',headers:Object.assign({'Content-Type':'text/plain;charset=UTF-8'},ENDPOINT_HEADERS),body:JSON.stringify(payload)}).then(r=>r.status===400?r.json().catch(()=>({})):null).catch(()=>null),new Promise(r=>setTimeout(()=>r(null),1500))]):Promise.resolve(null);
+ post.then(bad400=>{
+ if(bad400&&(bad400.why==='name'||bad400.why==='phone')){sendBtn.disabled=false;form.querySelector('.cta .t').textContent='המשיכי לוואטסאפ';bad=false;
+  if(bad400.why==='name')set(form.name,document.getElementById('eName'),'צריך שם, אפילו שם פרטי.');else set(form.phone,document.getElementById('ePhone'),'צריך מספר נייד, למשל 0521234567');T('FormError',{position:pos,server:bad400.why});return}
+ try{window.fbq&&fbq('track','Lead',{content_name:'form_'+pos,variant:V},{eventID:eid})}catch(_){}
+ T('FormSubmit',{position:pos,consent:consent?'yes':'no'});
+ sessionStorage.setItem('lead_sent','1');form.querySelector('.cta .t').textContent='✓ פותחת וואטסאפ…';navigator.vibrate?.(12);goWA(pos)})});
 if(v==='ב')document.querySelectorAll('[data-price]').forEach(el=>el.remove());
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 // מופיע כשנכנס למסך
