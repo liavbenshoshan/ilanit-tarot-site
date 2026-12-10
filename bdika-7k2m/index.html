@@ -119,9 +119,9 @@ html{background:#2B0A5E;scroll-behavior:smooth;scroll-padding-top:20px}
 body{background:#2B0A5E}
 .page{background:linear-gradient(180deg,#7A1B86 0,#54128A 420px,#3A1078 900px,#2B0A5E);color:var(--lil)}
 .h{letter-spacing:-.025em;line-height:1}
-.logo{aspect-ratio:5120/3152;background:var(--gold);-webkit-mask:url(media/logo.png) center/contain no-repeat;mask:url(media/logo.png) center/contain no-repeat;margin:0 auto}
+.logo{aspect-ratio:5120/3152;background:var(--gold);-webkit-mask:url(media/logo.webp) center/contain no-repeat;mask:url(media/logo.webp) center/contain no-repeat;margin:0 auto}
 .name{font:600 clamp(14px,4.2vw,18px) var(--T);color:var(--gold);text-align:center}
-.hero{height:100svh;min-height:600px;max-height:900px;padding:2svh 18px 22px;display:flex;flex-direction:column;align-items:center;overflow:hidden;text-align:center;background:#3A0A78 url(media/empress.jpg) center bottom/cover no-repeat}
+.hero{height:100svh;min-height:600px;max-height:900px;padding:2svh 18px 22px;display:flex;flex-direction:column;align-items:center;overflow:hidden;text-align:center;background:#3A0A78 url(media/empress.webp) center bottom/cover no-repeat}
 .hero:after{content:'';position:absolute;inset:auto 0 0;height:90px;background:linear-gradient(transparent,#7A1B86);pointer-events:none}
 .hero .logo{height:8.4svh;margin:0 auto}
 .hero .name{margin-top:.6svh}
@@ -182,7 +182,7 @@ body,.page{background:#1A0640}
 .run.a{height:360svh}
 .stage{--sky:0;--rot:0deg;--sh:0;position:sticky;top:0;height:100svh;min-height:560px;overflow:hidden;background:#0D0530;color:var(--gold);text-align:center}
 .sky{position:absolute;inset:0 0 10svh;background:center bottom/cover;-webkit-mask:linear-gradient(#000 86%,transparent);mask:linear-gradient(#000 86%,transparent)}
-.sky.n{background-image:url(media/night.jpg)}.sky.s{background-image:url(media/sun.jpg);opacity:var(--sky)}.sky.d{background-image:linear-gradient(#2E0A6B 8%,rgba(52,12,112,.8) 18%,transparent 27%),url(media/dawn.jpg);opacity:var(--sky)}
+.sky.n{background-image:url(media/night.webp)}.sky.s{background-image:url(media/sun.webp);opacity:var(--sky)}.sky.d{background-image:linear-gradient(#2E0A6B 8%,rgba(52,12,112,.8) 18%,transparent 27%),url(media/dawn.webp);opacity:var(--sky)}
 .floor{position:absolute;inset:0;background:#2C0A55;opacity:var(--sky)}
 .head{position:absolute;inset:0 0 auto;padding:max(1.6svh,env(safe-area-inset-top)) 14px 0;z-index:4}
 .head .logo{height:7.4svh}
@@ -193,11 +193,11 @@ body,.page{background:#1A0640}
 .line small b{font-weight:900}
 .world{position:absolute;inset:auto 0 21svh;height:45svh;perspective:1100px;z-index:2}
 .card{position:absolute;left:50%;bottom:0;height:45svh;aspect-ratio:720/1240;margin-left:calc(45svh*720/1240/-2);transform-style:preserve-3d;transform:rotateX(2deg) rotateZ(-1.6deg) rotateY(var(--rot))}
-.f{position:absolute;inset:0;border-radius:5.2%/3%;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#d9c7a3}
-.f img{position:absolute;left:-1.2%;top:-.8%;width:102.4%;height:101.6%;max-width:none;display:block}
-.f.b{transform:rotateY(180deg)}
-.f:after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,244,214,.55) 50%,transparent 65%);transform:translateX(calc(var(--sh)*1%));mix-blend-mode:soft-light}
-.f:before{content:'';position:absolute;inset:0;z-index:1;background:#0c0838;opacity:calc(.16*(1 - var(--sky)))}
+.card .f{position:absolute;inset:0;border-radius:5.2%/3%;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#d9c7a3}
+.card .f img{position:absolute;left:-1.2%;top:-.8%;width:102.4%;height:101.6%;max-width:none;display:block}
+.card .f.b{transform:rotateY(180deg)}
+.card .f:after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,244,214,.55) 50%,transparent 65%);transform:translateX(calc(var(--sh)*1%));mix-blend-mode:soft-light}
+.card .f:before{content:'';position:absolute;inset:0;z-index:1;background:#0c0838;opacity:calc(.16*(1 - var(--sky)))}
 .c2{opacity:0}.two .c2{opacity:1}
 .refl{position:absolute;left:0;right:0;top:calc(79svh - 2px);height:13svh;overflow:hidden;z-index:2;perspective:1100px;opacity:.42;filter:blur(1.6px);-webkit-mask:linear-gradient(#000,transparent 85%);mask:linear-gradient(#000,transparent 85%)}
 .refl .card{bottom:auto;top:0;transform:scaleY(-1) rotateZ(1.6deg) rotateY(var(--rot))}
@@ -219,13 +219,13 @@ body,.page{background:#1A0640}
 <header class="run a" data-run="a"><div class="stage">
   <div class="floor"></div><div class="sky n"></div>
   <div class="head"><div class="logo" role="img" aria-label="הלוגו של אילנית בן שושן"></div><p class="name">אילנית בן שושן · קלפי טארוט מאז 1990</p><div class="lines"><h1 class="line">יום אחד להישאר,<br>יום אחד לשחרר.</h1><p class="line">קודם אני פורסת.<br>אחר כך את מספרת.</p></div></div>
-  <div class="refl" aria-hidden="true"><div class="card"><div class="f"><img src="media/moon.jpg" alt=""><img class="c2" src="media/priestess.jpg" alt=""></div><div class="f b"><img src="media/back.jpg" alt=""></div></div></div><div class="world"><div class="card"><div class="f"><img src="media/moon.jpg" alt="קלף הירח"><img class="c2" src="media/priestess.jpg" alt="קלף הכוהנת הגדולה"></div><div class="f b"><img src="media/back.jpg" alt=""></div></div></div>
+  <div class="refl" aria-hidden="true"><div class="card"><div class="f"><img src="media/moon.webp" alt=""><img class="c2" src="media/priestess.webp" alt=""></div><div class="f b"><img src="media/back.webp" alt=""></div></div></div><div class="world"><div class="card"><div class="f"><img src="media/moon.webp" alt="קלף הירח"><img class="c2" src="media/priestess.webp" alt="קלף הכוהנת הגדולה"></div><div class="f b"><img src="media/back.webp" alt=""></div></div></div>
   <a class="cta big" href="#book" data-go>לבחור שעה לפגישה<small>חצי שעה 555 ₪ · שעה 888 ₪</small></a>
 </div></header>
 
 <section class="hear">
   <div class="film">
-    <video data-at="24.5" src="media/main.mp4" poster="media/main_poster.jpg" playsinline muted autoplay loop preload="metadata">
+    <video data-at="24.5" src="media/main.mp4" poster="media/main_poster.jpg" playsinline muted loop preload="none">
       <track kind="captions" srclang="he" label="עברית" src="media/main.he.vtt" default>
     </video>
     <div class="cap" aria-hidden="true"><span></span></div>
@@ -246,7 +246,7 @@ body,.page{background:#1A0640}
 <div class="run b" data-run="b"><div class="stage">
   <div class="floor"></div><div class="sky n"></div><div class="sky s"></div>
   <div class="head"><div class="logo" aria-hidden="true"></div><div class="lines"><p class="line">שעה אחת, רק עלייך.<small class="near" hidden>השעה הפנויה הקרובה:<b></b></small></p></div></div>
-  <div class="refl" aria-hidden="true"><div class="card"><div class="f"><img src="media/empress.jpg" alt=""></div><div class="f b"><img src="media/back.jpg" alt=""></div></div></div><div class="world"><div class="card"><div class="f"><img src="media/empress.jpg" alt="קלף הקיסרית"></div><div class="f b"><img src="media/back.jpg" alt=""></div></div></div>
+  <div class="refl" aria-hidden="true"><div class="card"><div class="f"><img src="media/empress.webp" alt=""></div><div class="f b"><img src="media/back.webp" alt=""></div></div></div><div class="world"><div class="card"><div class="f"><img src="media/empress.webp" alt="קלף הקיסרית"></div><div class="f b"><img src="media/back.webp" alt=""></div></div></div>
   <a class="cta big" href="#book" data-go>לבחור שעה לפגישה<small>חצי שעה 555 ₪ · שעה 888 ₪</small></a>
 </div></div>
 
@@ -320,7 +320,7 @@ body,.page{background:#1A0640}
 <section class="run c" data-run="c"><div class="stage">
   <div class="floor"></div><div class="sky n"></div><div class="sky d"></div>
   <div class="head"><div class="logo" aria-hidden="true"></div><div class="lines"><h2 class="line">היום את מחליטה.</h2></div></div>
-  <div class="refl" aria-hidden="true"><div class="card"><div class="f"><img src="media/sun_card.jpg" alt=""></div><div class="f b"><img src="media/back.jpg" alt=""></div></div></div><div class="world"><div class="card"><div class="f"><img src="media/sun_card.jpg" alt="קלף השמש"></div><div class="f b"><img src="media/back.jpg" alt=""></div></div></div>
+  <div class="refl" aria-hidden="true"><div class="card"><div class="f"><img src="media/sun_card.webp" alt=""></div><div class="f b"><img src="media/back.webp" alt=""></div></div></div><div class="world"><div class="card"><div class="f"><img src="media/sun_card.webp" alt="קלף השמש"></div><div class="f b"><img src="media/back.webp" alt=""></div></div></div>
   <a class="cta big" href="#book" data-go>לבחור שעה לפגישה<small>חצי שעה 555 ₪ · שעה 888 ₪</small></a>
 </div></section>
 
