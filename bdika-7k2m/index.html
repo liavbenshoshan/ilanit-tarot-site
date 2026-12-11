@@ -245,6 +245,13 @@ footer a,footer .name{color:#2B0A5E}footer .logo{background:#2B0A5E}
 .in-up{opacity:0;transform:translateY(18px)}.in-up.on{opacity:1;transform:none;transition:opacity .5s ease-out,transform .6s cubic-bezier(.2,.8,.2,1)}
 @media (prefers-reduced-motion:reduce){.in-up{opacity:1;transform:none}}
 .test{top:auto;bottom:4px;left:4px;font-size:10px;opacity:.8}
+.top h1{font-size:min(14.2vw,66px);white-space:nowrap;line-height:.92}
+.tell{padding:min(26vw,120px) 22px 0;text-align:center}
+.tell h2{font:700 min(17.4vw,80px)/.86 'Karantina','Heebo',sans-serif;color:#FFE7A8;margin-bottom:26px;white-space:nowrap}
+.tell h2.b{margin:44px 0 18px;font-size:min(15vw,68px)}
+.tell p{font:500 20px/1.5 var(--T);color:#FBF3FF;margin:0 0 20px}
+.tell p.last{font-weight:700;color:#fff}
+.tell .cta{margin-top:16px}
 </style>
 </head>
 <body>
@@ -253,13 +260,13 @@ footer a,footer .name{color:#2B0A5E}footer .logo{background:#2B0A5E}
 
 <header class="top" data-sky="a">
   <div class="logo" role="img" aria-label="הלוגו של אילנית בן שושן"></div><p class="name">אילנית בן שושן · קלפי טארוט מאז 1990</p>
-  <h1>יום אחד להישאר,<br>יום אחד לשחרר.</h1>
+  <h1>בבוקר החלטת לעזוב.<br>בערב הוא כתב ״ישנה?״</h1>
   <div class="world"><div class="shade"></div><div class="card" data-card="a"><i style="transform:translateZ(-1.5px)"></i><i style="transform:translateZ(-0.5px)"></i><i style="transform:translateZ(0.5px)"></i><i style="transform:translateZ(1.5px)"></i><div class="f"><img src="media/k_moon.webp" alt="קלף הירח" width="720" height="1240"><img src="media/k_priestess.webp" alt=""></div><div class="f b"><img src="media/k_back.webp" alt="" width="720" height="1240"></div></div></div>
   <a class="cta big" href="#book" data-go>לבחור שעה לפגישה<small>חצי שעה 555 ₪ · שעה 888 ₪</small></a>
 </header>
 
 <section class="hear" data-sky="h">
-  <h2 class="up">קודם אני פורסת.<br>אחר כך את מספרת.</h2>
+  <h2 class="up">ואז הכול<br>מתחיל מחדש.</h2>
   <div class="film">
     <video src="media/main.mp4" poster="media/main_poster.jpg" playsinline preload="metadata">
       <track kind="captions" srclang="he" label="עברית" src="media/main.he.vtt" default>
@@ -270,17 +277,45 @@ footer a,footer .name{color:#2B0A5E}footer .logo{background:#2B0A5E}
   <a class="cta" href="#book" data-go>לבחור שעה</a>
 </section>
 
-<section class="first" data-sky="f">
-  <h2 class="h">מה קורה<br>בפגישה.</h2>
+<section class="tell" data-sky="f">
+  <h2 class="up">אחת בלילה.</h2>
+  <p>את בודקת מתי הוא היה מחובר.</p>
+  <p>קוראת שוב את ההודעה שלו.<br>כותבת תשובה. מוחקת.</p>
+  <p>פעם הוא מחבק. פעם הוא נעלם לשבוע,<br>ואת מחפשת מה עשית.</p>
+  <p>לחברות כבר הפסקת לספר.<br>את יודעת מה הן יגידו.</p>
+  <h2 class="up b">כל היום את שואלת<br>מה הוא רוצה.</h2>
+  <p class="last">ומה את רוצה? מתי מישהו שאל?</p>
+</section>
+
+<section class="tell">
+  <h2 class="up">החברה עונה לך<br>על מה שסיפרת.</h2>
+  <p>ביום שכעסת עליו, היא אמרה לעזוב.<br>ביום שהתגעגעת, היא אמרה לחכות.</p>
+  <p>אותו גבר. אותה חברה.<br>רק הסיפור שלך השתנה.</p>
+  <h2 class="up b">אז אצלי<br>קודם שותקים.</h2>
+  <p class="last">את מתיישבת, ואני פורסת קלפים.<br>אני אומרת מה אני רואה.<br>רק אז את מתחילה לספר.</p>
+  <a class="cta" href="#book" data-go>לבחור שעה</a>
+</section>
+
+<section class="first">
+  <h2 class="h">ואז את<br>שואלת.</h2>
   <ol>
-    <li><b>פריסה ראשונה</b>עוד לפני שסיפרת לי למה באת.</li>
-    <li><b>השאלות שלך</b>על מי שאת רוצה, ועל מה שאת רוצה.</li>
-    <li><b>מה עושים מחר</b>צעד אחד ברור, שאת יוצאת איתו.</li>
+    <li><b>״לענות לו?״</b>״כמה זמן אני עוד מחכה?״ ״יש שם מישהי?״ כל מה שלא העזת לשאול בקול.</li>
+    <li><b>ואני עונה</b>גם כשזה פחות נעים לשמוע. בעדינות, ובלי לעגל.</li>
+    <li><b>ומחר בבוקר</b>צעד אחד ברור. מה את כותבת לו, או מתי את מפסיקה לכתוב.</li>
   </ol>
 </section>
 
+<section class="tell">
+  <h2 class="up">הייתי בת 19,<br>במדים.</h2>
+  <p>נכנסתי לחנות בתל אביב<br>וקניתי חפיסה ראשונה.<br>ספר בעברית לא היה.</p>
+  <p>פרסתי את כל הקלפים על המיטה<br>ולמדתי לבד, ימים ולילות.</p>
+  <p>מאז 1990 אני אומרת לכל אחת<br>את אותו משפט:</p>
+  <h2 class="up b">אין דבר כזה<br>קסמים.</h2>
+  <p class="last">אני אומרת לך מה אני רואה.<br>את קמה ועושה.</p>
+</section>
+
 <section class="scene b" data-sky="b">
-  <h2 class="up">שעה אחת,<br>רק עלייך.</h2><p class="near" hidden>השעה הפנויה הקרובה:<b></b></p>
+  <h2 class="up">שעה אחת<br>בלי לחכות לו.</h2><p class="near" hidden>השעה הפנויה הקרובה:<b></b></p>
   <div class="world"><div class="shade"></div><div class="card" data-card="b"><i style="transform:translateZ(-1.5px)"></i><i style="transform:translateZ(-0.5px)"></i><i style="transform:translateZ(0.5px)"></i><i style="transform:translateZ(1.5px)"></i><div class="f"><img src="media/k_empress.webp" alt="קלף הקיסרית" width="720" height="1240"></div><div class="f b"><img src="media/k_back.webp" alt="" width="720" height="1240"></div></div></div>
   <a class="cta big" href="#book" data-go>לבחור שעה לפגישה<small>חצי שעה 555 ₪ · שעה 888 ₪</small></a>
 </section>
@@ -342,18 +377,19 @@ footer a,footer .name{color:#2B0A5E}footer .logo{background:#2B0A5E}
   </div>
   <div class="qa">
     <details open><summary>איך אדע שזה אמיתי?</summary><p>אל תספרי לי כלום. אני פורסת ואומרת לך מה יצא, ואת תגידי לי אם זה נכון. ככה אני עובדת מאז 1990, ואת זה אני גם מלמדת אחרות.</p></details>
+    <details><summary>כבר הייתי אצל מישהי.</summary><p>ומה קרה שם קודם, סיפרת או שהיא פרסה? אצלי הקלפים על השולחן לפני שאמרת מילה. ככה את יודעת מה בא ממני ומה בא ממך.</p></details>
     <details><summary>וזה באמת יעזור לי?</summary><p>אין דבר כזה קסמים. בפגישה אנחנו מבינות מה קורה ומה עושים, ואת העבודה את עושה. אם את מחפשת מישהי שתגיד לך רק מה שנעים, אני לא בשבילך.</p></details>
-    <details><summary>זה הרבה כסף בשבילי.</summary><p>באת עם שאלה אחת או שתיים? קחי חצי שעה, 555 ₪. זה המחיר לכולן, ואין אצלי הפתעות בסוף. ותשאלי את עצמך כמה עלה לך כבר החודש הזה, של יום להישאר ויום לשחרר.</p></details>
-    <details><summary>אני צריכה לחשוב על זה.</summary><p>כמה ערבים כבר חשבת? אפשר עוד חודש כזה, ואפשר לשבת איתי חצי שעה ולקום עם החלטה מה עושים.</p></details>
+    <details><summary>זה הרבה כסף בשבילי.</summary><p>באת עם שאלה אחת או שתיים? קחי חצי שעה, 555 ₪. זה המחיר לכולן. ותעשי רגע חשבון: כמה לילות כבר נתת לו החודש?</p></details>
+    <details><summary>אני צריכה לחשוב על זה.</summary><p>את כבר מכירה את כל הסיבות לעזוב, ואת כל הסיבות להישאר. איזו סיבה חדשה תמצאי הלילה?</p></details>
     <details><summary>אין לי זמן להגיע לרחובות.</summary><p>תישארי בבית. חצי שעה בטלפון או בווידאו, בערב, כשהבית נרגע.</p></details>
-    <details><summary>אני מפחדת ממה שייצא.</summary><p>את בטוח לא הראשונה. אני אומרת את האמת, בעדינות, וישר אחר כך אנחנו מדברות על מה עושים עם זה.</p></details>
+    <details><summary>אני מפחדת ממה שייצא.</summary><p>מפחיד לשמוע ״ללכת״. מפחיד גם לשמוע ״להישאר״, ולהילחם על זה שוב. אני אומרת את האמת בעדינות, וישר אחר כך מדברות מה עושים איתה. ההחלטה נשארת שלך.</p></details>
     <details><summary>אפשר לענות לי בהודעה?</summary><p>על "הוא אוהב אותי?" אני לא עונה בהודעה. בשביל תשובה כזאת צריך לפרוס, וזה קורה רק בפגישה.</p></details>
     <details><summary>ואם מישהו יידע שבאתי?</summary><p>ממני לא. מה שנאמר בפגישה נשאר בפגישה, ואת מחליטה מה לספר בבית.</p></details>
   </div>
 </section>
 
 <section class="scene c" data-sky="c">
-  <h2 class="up">היום<br>את מחליטה.</h2>
+  <h2 class="up">הוא עוד יכתוב.<br>מה תעני לו?</h2>
   <div class="world"><div class="shade"></div><div class="card" data-card="c"><i style="transform:translateZ(-1.5px)"></i><i style="transform:translateZ(-0.5px)"></i><i style="transform:translateZ(0.5px)"></i><i style="transform:translateZ(1.5px)"></i><div class="f"><img src="media/k_sun_card.webp" alt="קלף השמש" width="720" height="1240"></div><div class="f b"><img src="media/k_back.webp" alt="" width="720" height="1240"></div></div></div>
   <a class="cta big" href="#book" data-go>לבחור שעה לפגישה<small>חצי שעה 555 ₪ · שעה 888 ₪</small></a>
 </section>
