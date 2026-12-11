@@ -331,12 +331,12 @@ footer a,footer .name{color:#2B0A5E}footer .logo{background:#2B0A5E}
     <button class="opt" type="button" data-len="60" aria-pressed="false">
       <img src="media/k_empress.webp" alt="">
       <b>שעה</b><span class="p">888 ₪</span>
-      <small>פגישה מלאה, עם זמן לכל השאלות. אצלי ברחובות, בטלפון או בווידאו.</small>
+      <small>פגישה מלאה, עם זמן לכל השאלות. אצלי ברחובות, בטלפון או בווידאו. מ־20:00 בטלפון בלבד.</small>
     </button>
     <button class="opt" type="button" data-len="30" aria-pressed="false">
       <img src="media/k_moon.webp" alt="">
       <b>חצי שעה</b><span class="p">555 ₪</span>
-      <small>לשאלה אחת או שתיים. בטלפון או בווידאו, בערב.</small>
+      <small>לשאלה אחת או שתיים. בטלפון או בווידאו. מ־20:00 בטלפון בלבד.</small>
     </button>
   </div>
 
@@ -381,7 +381,7 @@ footer a,footer .name{color:#2B0A5E}footer .logo{background:#2B0A5E}
     <details><summary>וזה באמת יעזור לי?</summary><p>אין דבר כזה קסמים. בפגישה אנחנו מבינות מה קורה ומה עושים, ואת העבודה את עושה. אם את מחפשת מישהי שתגיד לך רק מה שנעים, אני לא בשבילך.</p></details>
     <details><summary>זה הרבה כסף בשבילי.</summary><p>באת עם שאלה אחת או שתיים? קחי חצי שעה, 555 ₪. זה המחיר לכולן. ותעשי רגע חשבון: כמה לילות כבר נתת לו החודש?</p></details>
     <details><summary>אני צריכה לחשוב על זה.</summary><p>את כבר מכירה את כל הסיבות לעזוב, ואת כל הסיבות להישאר. איזו סיבה חדשה תמצאי הלילה?</p></details>
-    <details><summary>אין לי זמן להגיע לרחובות.</summary><p>תישארי בבית. חצי שעה בטלפון או בווידאו, בערב, כשהבית נרגע.</p></details>
+    <details><summary>אין לי זמן להגיע לרחובות.</summary><p>תישארי בבית. חצי שעה בטלפון או בווידאו. גם מאוחר בערב בטלפון, כשהבית נרגע.</p></details>
     <details><summary>אני מפחדת ממה שייצא.</summary><p>מפחיד לשמוע ״ללכת״. מפחיד גם לשמוע ״להישאר״, ולהילחם על זה שוב. אני אומרת את האמת בעדינות, וישר אחר כך מדברות מה עושים איתה. ההחלטה נשארת שלך.</p></details>
     <details><summary>אפשר לענות לי בהודעה?</summary><p>על "הוא אוהב אותי?" אני לא עונה בהודעה. בשביל תשובה כזאת צריך לפרוס, וזה קורה רק בפגישה.</p></details>
     <details><summary>ואם מישהו יידע שבאתי?</summary><p>ממני לא. מה שנאמר בפגישה נשאר בפגישה, ואת מחליטה מה לספר בבית.</p></details>
@@ -502,10 +502,10 @@ function show(sl){
 function times(list){
   var box=$('slots');box.innerHTML='';
   list.forEach(function(s){var b=document.createElement('button');b.type='button';b.className='slot';
-    b.innerHTML=s.he.split(', ').pop()+'<span>'+(st.len==30?'חצי שעה':'שעה')+'</span>';b.setAttribute('aria-pressed',s.at===st.at?'true':'false');
+    b.innerHTML=s.he.split(', ').pop()+'<span>'+(s.tel?'בטלפון':st.len==30?'חצי שעה':'שעה')+'</span>';b.setAttribute('aria-pressed',s.at===st.at?'true':'false');
     b.onclick=function(){box.querySelectorAll('.slot').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');
       st.at=s.at;st.he=s.he;$('form').hidden=false;
-      $('sum').innerHTML='<b>'+s.he+'</b><br>'+(st.len==30?'חצי שעה':'שעה')+' · '+PRICE[st.len]+' ₪';
+      $('sum').innerHTML='<b>'+s.he+'</b><br>'+(st.len==30?'חצי שעה':'שעה')+' · '+PRICE[st.len]+' ₪'+(s.tel?' · בטלפון':'');
       setTimeout(function(){$('name').focus({preventScroll:true});$('form').scrollIntoView({behavior:'smooth',block:'start'})},60)};
     box.appendChild(b)});
 }
