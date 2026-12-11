@@ -76,11 +76,12 @@ body{font-family:var(--T);color:var(--cream);background:var(--ink) url(media/vel
 .day[aria-pressed=true]{background:var(--royal);color:var(--cream)}
 .day[aria-pressed=true] small{color:var(--lil)}
 .slots{margin-top:8px;padding-right:22px}
-.slot{display:flex;align-items:center;justify-content:space-between;width:100%;border:0;background:transparent;border-bottom:1px solid rgba(58,16,120,.14);padding:14px 2px;font:900 22px var(--D);color:var(--royal);cursor:pointer;text-align:right}
-.slot span{font:600 13px var(--T);color:#7a6a55}
-.slot[aria-pressed=true]{color:var(--ink);background:linear-gradient(90deg,transparent,rgba(232,190,79,.45));border-radius:8px}
-.slot[aria-pressed=true] span{color:var(--goldD)}
-.slot[aria-pressed=true] span:after{content:" · נבחרה"}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding-bottom:6px}.slots .empty{grid-column:1/-1}
+.slot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:64px;border:0;border-radius:14px;background:#ece4d3;padding:8px 2px;font:900 20px/1.1 var(--D);color:var(--royal);cursor:pointer;touch-action:manipulation;transition:transform .12s ease-out}
+.slot:active{transform:scale(.96)}
+.slot span{font:600 13px/1.2 var(--T);color:#6b5c48}
+.slot[aria-pressed=true]{background:var(--royal);color:#f4d277}
+.slot[aria-pressed=true] span{color:#fff6e3}
 .empty{padding:18px 22px 6px 0;font:500 16px/1.5 var(--T);color:#4b3a66}
 .form{margin-top:18px;padding-right:22px}
 .form label.f{display:block;font:700 14px var(--T);color:var(--goldD);margin:14px 0 6px}
