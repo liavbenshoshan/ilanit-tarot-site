@@ -424,6 +424,7 @@ if(TEST){var b=document.createElement('div');b.className='test';b.textContent='�
 /* פיקסל */
 if(LIVE&&location.pathname.indexOf('/bdika')!==0){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','257140651303312');fbq('track','PageView')}
 function px(){if(window.fbq)fbq.apply(null,arguments)}
+if('IntersectionObserver' in window){var bk=document.getElementById('book');if(bk){var ioB=new IntersectionObserver(function(es){if(es[0].isIntersecting){ioB.disconnect();px('track','ViewContent',{content_name:'slots'})}},{threshold:.25});ioB.observe(bk)}}
 
 /* סרטון: מתנגן לבד עם קול כשהוא על המסך. יש רק כפתור השתקה.
    אייפון חוסם קול עד הנגיעה הראשונה בדף, ולכן הנגיעה הראשונה מפעילה את הקול מההתחלה */
@@ -505,6 +506,7 @@ function times(list){
   list.forEach(function(s){var b=document.createElement('button');b.type='button';b.className='slot';
     b.innerHTML=s.he.split(', ').pop()+'<span>'+(s.tel?'בטלפון':st.len==30?'חצי שעה':'שעה')+'</span>';b.setAttribute('aria-pressed',s.at===st.at?'true':'false');
     b.onclick=function(){box.querySelectorAll('.slot').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');
+      if(!st.picked){st.picked=true;px('track','AddToCart',{value:PRICE[st.len],currency:'ILS',content_name:'meeting_'+st.len})}
       st.at=s.at;st.he=s.he;$('form').hidden=false;
       $('sum').innerHTML='<b>'+s.he+'</b><br>'+(st.len==30?'חצי שעה':'שעה')+' · '+PRICE[st.len]+' ₪'+(s.tel?' · בטלפון':'');
       setTimeout(function(){$('name').focus({preventScroll:true});$('form').scrollIntoView({behavior:'smooth',block:'start'})},60)};
@@ -530,7 +532,7 @@ $('form').addEventListener('submit',function(e){
       $('pick').hidden=true;$('form').hidden=true;var d=$('done');d.hidden=false;
       d.innerHTML='<div class="h">השעה שמורה לך.</div><p><b>'+(j.he||st.he)+'</b><br>התשלום נפתח בקרוב. נחזור אלייך עם קישור לתשלום.</p>';
       d.scrollIntoView({behavior:'smooth',block:'center'});return}
-    var c=(j&&(j.error||j.err||j.reason))||'closed';m.className='msg err';m.textContent=ERR[c]||ERR.closed;
+    var c=(j&&(j.why||j.error||j.err||j.reason))||'closed';m.className='msg err';m.textContent=ERR[c]||ERR.closed;
     if(c==='taken'||c==='slot'){st.at=null;load()}
   }).catch(function(){m.className='msg err';m.textContent='משהו לא עבר. נסי שוב, או כתבי לי בוואטסאפ.'})
   .then(function(){st.busy=false;$('go').disabled=false});
