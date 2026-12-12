@@ -76,11 +76,12 @@ body{font-family:var(--T);color:var(--cream);background:var(--ink) url(media/vel
 .day[aria-pressed=true]{background:var(--royal);color:var(--cream)}
 .day[aria-pressed=true] small{color:var(--lil)}
 .slots{margin-top:8px;padding-right:22px}
-.slot{display:flex;align-items:center;justify-content:space-between;width:100%;border:0;background:transparent;border-bottom:1px solid rgba(58,16,120,.14);padding:14px 2px;font:900 22px var(--D);color:var(--royal);cursor:pointer;text-align:right}
-.slot span{font:600 13px var(--T);color:#7a6a55}
-.slot[aria-pressed=true]{color:var(--ink);background:linear-gradient(90deg,transparent,rgba(232,190,79,.45));border-radius:8px}
-.slot[aria-pressed=true] span{color:var(--goldD)}
-.slot[aria-pressed=true] span:after{content:" · נבחרה"}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding-bottom:6px}.slots .empty{grid-column:1/-1}
+.slot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:64px;border:0;border-radius:14px;background:#ece4d3;padding:8px 2px;font:900 20px/1.1 var(--D);color:var(--royal);cursor:pointer;touch-action:manipulation;transition:transform .12s ease-out}
+.slot:active{transform:scale(.96)}
+.slot span{font:600 13px/1.2 var(--T);color:#6b5c48}
+.slot[aria-pressed=true]{background:var(--royal);color:#f4d277}
+.slot[aria-pressed=true] span{color:#fff6e3}
 .empty{padding:18px 22px 6px 0;font:500 16px/1.5 var(--T);color:#4b3a66}
 .form{margin-top:18px;padding-right:22px}
 .form label.f{display:block;font:700 14px var(--T);color:var(--goldD);margin:14px 0 6px}
@@ -331,12 +332,12 @@ footer a,footer .name{color:#2B0A5E}footer .logo{background:#2B0A5E}
     <button class="opt" type="button" data-len="60" aria-pressed="false">
       <img src="media/k_empress.webp" alt="">
       <b>שעה</b><span class="p">888 ₪</span>
-      <small>פגישה מלאה, עם זמן לכל השאלות. אצלי ברחובות, בטלפון או בווידאו.</small>
+      <small>פגישה מלאה, עם זמן לכל השאלות. אצלי ברחובות, בטלפון או בווידאו. מ־20:00 בטלפון בלבד.</small>
     </button>
     <button class="opt" type="button" data-len="30" aria-pressed="false">
       <img src="media/k_moon.webp" alt="">
       <b>חצי שעה</b><span class="p">555 ₪</span>
-      <small>לשאלה אחת או שתיים. בטלפון או בווידאו, בערב.</small>
+      <small>לשאלה אחת או שתיים. בטלפון או בווידאו. מ־20:00 בטלפון בלבד.</small>
     </button>
   </div>
 
@@ -381,7 +382,7 @@ footer a,footer .name{color:#2B0A5E}footer .logo{background:#2B0A5E}
     <details><summary>וזה באמת יעזור לי?</summary><p>אין דבר כזה קסמים. בפגישה אנחנו מבינות מה קורה ומה עושים, ואת העבודה את עושה. אם את מחפשת מישהי שתגיד לך רק מה שנעים, אני לא בשבילך.</p></details>
     <details><summary>זה הרבה כסף בשבילי.</summary><p>באת עם שאלה אחת או שתיים? קחי חצי שעה, 555 ₪. זה המחיר לכולן. ותעשי רגע חשבון: כמה לילות כבר נתת לו החודש?</p></details>
     <details><summary>אני צריכה לחשוב על זה.</summary><p>את כבר מכירה את כל הסיבות לעזוב, ואת כל הסיבות להישאר. איזו סיבה חדשה תמצאי הלילה?</p></details>
-    <details><summary>אין לי זמן להגיע לרחובות.</summary><p>תישארי בבית. חצי שעה בטלפון או בווידאו, בערב, כשהבית נרגע.</p></details>
+    <details><summary>אין לי זמן להגיע לרחובות.</summary><p>תישארי בבית. חצי שעה בטלפון או בווידאו. גם מאוחר בערב בטלפון, כשהבית נרגע.</p></details>
     <details><summary>אני מפחדת ממה שייצא.</summary><p>מפחיד לשמוע ״ללכת״. מפחיד גם לשמוע ״להישאר״, ולהילחם על זה שוב. אני אומרת את האמת בעדינות, וישר אחר כך מדברות מה עושים איתה. ההחלטה נשארת שלך.</p></details>
     <details><summary>אפשר לענות לי בהודעה?</summary><p>על "הוא אוהב אותי?" אני לא עונה בהודעה. בשביל תשובה כזאת צריך לפרוס, וזה קורה רק בפגישה.</p></details>
     <details><summary>ואם מישהו יידע שבאתי?</summary><p>ממני לא. מה שנאמר בפגישה נשאר בפגישה, ואת מחליטה מה לספר בבית.</p></details>
@@ -423,6 +424,7 @@ if(TEST){var b=document.createElement('div');b.className='test';b.textContent='�
 /* פיקסל */
 if(LIVE&&location.pathname.indexOf('/bdika')!==0){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','257140651303312');fbq('track','PageView')}
 function px(){if(window.fbq)fbq.apply(null,arguments)}
+if('IntersectionObserver' in window){var bk=document.getElementById('book');if(bk){var ioB=new IntersectionObserver(function(es){if(es[0].isIntersecting){ioB.disconnect();px('trackCustom','SeeTimes')}},{threshold:.25});ioB.observe(bk)}}
 
 /* סרטון: מתנגן לבד עם קול כשהוא על המסך. יש רק כפתור השתקה.
    אייפון חוסם קול עד הנגיעה הראשונה בדף, ולכן הנגיעה הראשונה מפעילה את הקול מההתחלה */
@@ -502,10 +504,11 @@ function show(sl){
 function times(list){
   var box=$('slots');box.innerHTML='';
   list.forEach(function(s){var b=document.createElement('button');b.type='button';b.className='slot';
-    b.innerHTML=s.he.split(', ').pop()+'<span>'+(st.len==30?'חצי שעה':'שעה')+'</span>';b.setAttribute('aria-pressed',s.at===st.at?'true':'false');
+    b.innerHTML=s.he.split(', ').pop()+'<span>'+(s.tel?'בטלפון':st.len==30?'חצי שעה':'שעה')+'</span>';b.setAttribute('aria-pressed',s.at===st.at?'true':'false');
     b.onclick=function(){box.querySelectorAll('.slot').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');
+      if(!st.picked){st.picked=true;px('trackCustom','PickTime',{len:st.len,tel:!!s.tel})}
       st.at=s.at;st.he=s.he;$('form').hidden=false;
-      $('sum').innerHTML='<b>'+s.he+'</b><br>'+(st.len==30?'חצי שעה':'שעה')+' · '+PRICE[st.len]+' ₪';
+      $('sum').innerHTML='<b>'+s.he+'</b><br>'+(st.len==30?'חצי שעה':'שעה')+' · '+PRICE[st.len]+' ₪'+(s.tel?' · בטלפון':'');
       setTimeout(function(){$('name').focus({preventScroll:true});$('form').scrollIntoView({behavior:'smooth',block:'start'})},60)};
     box.appendChild(b)});
 }
@@ -529,7 +532,7 @@ $('form').addEventListener('submit',function(e){
       $('pick').hidden=true;$('form').hidden=true;var d=$('done');d.hidden=false;
       d.innerHTML='<div class="h">השעה שמורה לך.</div><p><b>'+(j.he||st.he)+'</b><br>התשלום נפתח בקרוב. נחזור אלייך עם קישור לתשלום.</p>';
       d.scrollIntoView({behavior:'smooth',block:'center'});return}
-    var c=(j&&(j.error||j.err||j.reason))||'closed';m.className='msg err';m.textContent=ERR[c]||ERR.closed;
+    var c=(j&&(j.why||j.error||j.err||j.reason))||'closed';m.className='msg err';m.textContent=ERR[c]||ERR.closed;
     if(c==='taken'||c==='slot'){st.at=null;load()}
   }).catch(function(){m.className='msg err';m.textContent='משהו לא עבר. נסי שוב, או כתבי לי בוואטסאפ.'})
   .then(function(){st.busy=false;$('go').disabled=false});
