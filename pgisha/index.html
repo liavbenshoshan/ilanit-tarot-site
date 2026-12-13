@@ -55,6 +55,7 @@ body{font-family:var(--T);color:var(--cream);background:var(--ink) url(media/vel
 .vals{list-style:none;margin:14px 0 22px;padding:0;display:grid;gap:10px}
 .vals li{position:relative;padding-right:22px;font:500 16.5px/1.5 var(--T);color:#EDE4FF}
 .vals li:before{content:'';position:absolute;right:2px;top:.62em;width:9px;height:9px;border-radius:50%;background:var(--gold)}
+.lenq{font:700 15px var(--T);color:var(--gold);margin:0 0 10px;text-align:center}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .opt{position:relative;text-align:right;border:0;border-radius:18px;padding:14px 14px 16px;background:var(--violet);color:var(--cream);cursor:pointer;font-family:var(--T);box-shadow:inset 0 0 0 1.5px rgba(196,168,255,.35);transition:transform .2s var(--spring),box-shadow .2s,background .2s}
 .opt:active{transform:scale(.97)}
@@ -328,6 +329,7 @@ footer a,footer .name{color:#2B0A5E}footer .logo{background:#2B0A5E}
     <li>חצי שעה או שעה, אצלי ברחובות או בטלפון. שואלים מה שרוצים.</li>
     <li>משלמים מראש, וזה אותו דבר לכולן. הזמן שלי שמור רק לך.</li>
   </ul>
+  <p class="lenq">בחרי כמה זמן, ואז יום ושעה</p>
   <div class="opts" role="group" aria-label="אורך הפגישה">
     <button class="opt" type="button" data-len="60" aria-pressed="false">
       <img src="media/k_empress.webp" alt="">
@@ -477,7 +479,10 @@ document.querySelectorAll('.opt').forEach(function(o){o.addEventListener('click'
   document.querySelectorAll('.opt').forEach(function(x){x.setAttribute('aria-pressed','false')});
   o.setAttribute('aria-pressed','true');st.len=+o.dataset.len;st.at=null;$('form').hidden=true;load();
 })});
-document.querySelectorAll('[data-go]').forEach(function(a){a.addEventListener('click',function(){px('trackCustom','GoBook')})});
+document.querySelectorAll('[data-go]').forEach(function(a){a.addEventListener('click',function(){px('trackCustom','GoBook');if(!st.lpvGo){st.lpvGo=true;lpv('go')}})});
+/* השעות מוצגות מיד: חצי שעה בחורה מראש */
+(function(){var o=document.querySelector('.opt[data-len="30"]');if(o){o.setAttribute('aria-pressed','true');st.len=30;load()}})();
+if('IntersectionObserver' in window){var pk=$('pick');if(pk){var ioP=new IntersectionObserver(function(es){if(es[0].isIntersecting){ioP.disconnect();lpv('see')}},{threshold:.3});ioP.observe(pk)}}
 
 function demoSlots(len){var out=[],d=new Date();d.setHours(0,0,0,0);var names=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
   for(var i=1;i<15;i++){var x=new Date(d.getTime()+i*864e5);if(x.getDay()>4)continue;
