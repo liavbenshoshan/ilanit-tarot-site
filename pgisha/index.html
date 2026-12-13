@@ -83,6 +83,11 @@ body{font-family:var(--T);color:var(--cream);background:var(--ink) url(media/vel
 .slot span{font:600 13px/1.2 var(--T);color:#6b5c48}
 .slot[aria-pressed=true]{background:var(--royal);color:#f4d277}
 .slot[aria-pressed=true] span{color:#fff6e3}
+.slot.no{position:relative;background:#f3dcd9;color:#a3162a;cursor:default;opacity:1}
+.slot.no:active{transform:none}
+.slot.no b{text-decoration:line-through;text-decoration-thickness:2px}
+.slot.no span{color:#a3162a;font-weight:800}
+.slot.no i{position:absolute;top:5px;left:8px;font:900 15px/1 var(--T);color:#a3162a;font-style:normal}
 .empty{padding:18px 22px 6px 0;font:500 16px/1.5 var(--T);color:#4b3a66}
 .form{margin-top:18px;padding-right:22px}
 .form label.f{display:block;font:700 14px var(--T);color:var(--goldD);margin:14px 0 6px}
@@ -487,21 +492,21 @@ if('IntersectionObserver' in window){var pk=$('pick');if(pk){var ioP=new Interse
 function demoSlots(len){var out=[],d=new Date();d.setHours(0,0,0,0);var names=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
   for(var i=1;i<15;i++){var x=new Date(d.getTime()+i*864e5);if(x.getDay()>4)continue;
     var hs=len==30?['19:30','20:00','21:00']:['10:00','12:00','16:00'];
-    hs.forEach(function(h,k){if((i+k)%4==0)return;var t=new Date(x);t.setHours(+h.split(':')[0],+h.split(':')[1]);out.push({at:t.toISOString(),he:'יום '+names[x.getDay()]+', '+x.getDate()+'.'+(x.getMonth()+1)+', '+h})})}
+    hs.forEach(function(h,k){var t=new Date(x);t.setHours(+h.split(':')[0],+h.split(':')[1]);var o={at:t.toISOString(),he:'יום '+names[x.getDay()]+', '+x.getDate()+'.'+(x.getMonth()+1)+', '+h};if((i+k)%3==0)o.no=true;out.push(o)})}
   return out}
 
 function load(){
   var dia=$('diary');dia.hidden=false;$('done').hidden=true;$('pick').hidden=false;
   $('days').innerHTML='';$('slots').innerHTML='<p class="empty">טוענת את היומן…</p>';
   if(TEST){setTimeout(function(){show(demoSlots(st.len))},250);return}
-  fetch(API+'?a=slots&len='+st.len).then(function(r){return r.json()}).then(function(j){
+  fetch(API+'?a=slots&all=1&len='+st.len).then(function(r){return r.json()}).then(function(j){
     if(!j.ok)throw 0;show(j.slots||[])}).catch(function(){
     $('slots').innerHTML='<p class="empty">היומן לא נטען. נסי שוב בעוד רגע, או כתבי לי בוואטסאפ.</p>'})
 }
 function show(sl){
   st.slots=sl;var byDay={},order=[];
   sl.forEach(function(s){var k=s.he.split(', ').slice(0,2).join(', ');if(!byDay[k]){byDay[k]=[];order.push(k)}byDay[k].push(s)});
-  if(!order.length){$('slots').innerHTML='<p class="empty">אין שעות פנויות בשבועיים הקרובים. כתבי לי בוואטסאפ, ואמצא לך זמן.</p>';return}
+  if(!sl.some(function(s){return !s.no})){$('slots').innerHTML='<p class="empty">אין שעות פנויות בשבועיים הקרובים. כתבי לי בוואטסאפ, ואמצא לך זמן.</p>';return}
   var days=$('days');days.innerHTML='';
   order.forEach(function(k,i){var p=k.split(', ');var b=document.createElement('button');b.type='button';b.className='day';
     b.innerHTML=p[0].replace('יום ','')+'<small>'+p[1]+'</small>';b.setAttribute('aria-pressed',i==0?'true':'false');
@@ -511,6 +516,7 @@ function show(sl){
 function times(list){
   var box=$('slots');box.innerHTML='';
   list.forEach(function(s){var b=document.createElement('button');b.type='button';b.className='slot';
+    if(s.no){b.className='slot no';b.disabled=true;b.innerHTML='<i aria-hidden="true">✕</i><b>'+s.he.split(', ').pop()+'</b><span>לא פנוי</span>';box.appendChild(b);return}
     b.innerHTML=s.he.split(', ').pop()+'<span>'+(s.tel?'בטלפון':st.len==30?'חצי שעה':'שעה')+'</span>';b.setAttribute('aria-pressed',s.at===st.at?'true':'false');
     b.onclick=function(){box.querySelectorAll('.slot').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');
       if(!st.picked){st.picked=true;px('track','AddToCart',{value:PRICE[st.len],currency:'ILS',content_name:'meeting_'+st.len})}
