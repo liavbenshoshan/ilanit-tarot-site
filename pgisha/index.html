@@ -416,6 +416,8 @@ var Q=new URLSearchParams(location.search);
 var TEST=!LIVE||Q.get('demo')==='1';
 /* התג נשלח בדיוק כמו שהוא בקישור. בלי תג נשלח ריק. הקטלוג מנוהל בקוסמוס, לא כאן */
 var SRC=(Q.get('src')||'').trim().slice(0,40);
+function lpv(step){ if(TEST||location.pathname.indexOf('/bdika')===0) return; try{ fetch(API+'?a=visit',{method:'POST',keepalive:true,headers:{'content-type':'text/plain'},body:JSON.stringify({src:SRC,step:step})}).catch(function(){}) }catch(e){} }
+lpv('visit');
 var PRICE={30:555,60:888};
 var $=function(id){return document.getElementById(id)};
 var st={len:null,at:null,he:null,slots:[],day:null,busy:false};
@@ -507,6 +509,7 @@ function times(list){
     b.innerHTML=s.he.split(', ').pop()+'<span>'+(s.tel?'בטלפון':st.len==30?'חצי שעה':'שעה')+'</span>';b.setAttribute('aria-pressed',s.at===st.at?'true':'false');
     b.onclick=function(){box.querySelectorAll('.slot').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');
       if(!st.picked){st.picked=true;px('track','AddToCart',{value:PRICE[st.len],currency:'ILS',content_name:'meeting_'+st.len})}
+      if(!st.lpvPick){st.lpvPick=true;lpv('pick')}
       st.at=s.at;st.he=s.he;$('form').hidden=false;
       $('sum').innerHTML='<b>'+s.he+'</b><br>'+(st.len==30?'חצי שעה':'שעה')+' · '+PRICE[st.len]+' ₪'+(s.tel?' · בטלפון':'');
       setTimeout(function(){$('name').focus({preventScroll:true});$('form').scrollIntoView({behavior:'smooth',block:'start'})},60)};
