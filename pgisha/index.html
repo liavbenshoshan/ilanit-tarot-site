@@ -270,6 +270,12 @@ footer a,footer .name{color:#2B0A5E}footer .logo{background:#2B0A5E}
 .wall img{flex:none;width:78%;height:auto;border-radius:16px;scroll-snap-align:center;box-shadow:0 18px 34px -14px rgba(16,2,50,.7)}
 .wall img:nth-child(odd){transform:rotate(-1.2deg)}.wall img:nth-child(even){transform:rotate(1.2deg)}
 .said .note{margin:4px 24px 0;font:500 14px/1.5 var(--T);color:var(--lil)}
+.what{margin:6px 0 22px;padding:16px 16px 14px;border-radius:18px;background:var(--cream);color:var(--ink);box-shadow:inset 0 0 0 2px var(--gold),0 16px 30px -18px rgba(16,2,50,.8)}
+.what label{display:block;font:800 22px var(--T);color:var(--royal)}
+.what p{margin:4px 0 10px;font:500 14px/1.45 var(--T);color:#4b3a66}
+.what textarea{width:100%;min-height:74px;resize:vertical;border:0;border-bottom:2px solid rgba(58,16,120,.3);background:transparent;padding:6px 2px;font:600 18px/1.45 var(--T);color:var(--ink);border-radius:0}
+.what textarea:focus{outline:none;border-bottom-color:var(--goldD)}
+.what small{display:block;margin-top:8px;font:500 13px var(--T);color:#6b5a3e}
 </style>
 </head>
 <body>
@@ -357,6 +363,12 @@ footer a,footer .name{color:#2B0A5E}footer .logo{background:#2B0A5E}
     <li>חצי שעה או שעה, אצלי ברחובות או בטלפון. שואלים מה שרוצים.</li>
     <li>משלמים מראש, וזה אותו דבר לכולן. הזמן שלי שמור רק לך.</li>
   </ul>
+  <div class="what" id="what" hidden>
+    <label for="whatt">מה קרה?</label>
+    <p>שורה אחת, במילים שלך. אני קוראת את זה לפני שנדבר.</p>
+    <textarea id="whatt" maxlength="300" rows="2" autocomplete="off"></textarea>
+    <small>לא חובה. אפשר גם לדלג ולבחור שעה.</small>
+  </div>
   <p class="lenq">בחרי כמה זמן, ואז יום ושעה</p>
   <div class="opts" role="group" aria-label="אורך הפגישה">
     <button class="opt" type="button" data-len="60" aria-pressed="false">
@@ -446,7 +458,10 @@ var Q=new URLSearchParams(location.search);
 var TEST=!LIVE||Q.get('demo')==='1';
 /* התג נשלח בדיוק כמו שהוא בקישור. בלי תג נשלח ריק. הקטלוג מנוהל בקוסמוס, לא כאן */
 var SRC=(Q.get('src')||'').trim().slice(0,40);
-function lpv(step){ if(TEST||location.pathname.indexOf('/bdika')===0) return; try{ fetch(API+'?a=visit',{method:'POST',keepalive:true,headers:{'content-type':'text/plain'},body:JSON.stringify({src:SRC,step:step})}).catch(function(){}) }catch(e){} }
+/* ניסוי "מה קרה?" (15.12): חצי מהכניסות רואות את השורה. ?v=a או ?v=b מכריח גרסה */
+var V=Q.get('v')==='a'||Q.get('v')==='b'?Q.get('v'):null;try{V=V||localStorage.getItem('lp_v')}catch(e){}if(V!=='a'&&V!=='b')V=Math.random()<.5?'a':'b';try{localStorage.setItem('lp_v',V)}catch(e){}
+if(V==='a')document.getElementById('what').hidden=false;
+function lpv(step){ if(TEST||location.pathname.indexOf('/bdika')===0) return; try{ fetch(API+'?a=visit',{method:'POST',keepalive:true,headers:{'content-type':'text/plain'},body:JSON.stringify({src:SRC,step:step,v:V})}).catch(function(){}) }catch(e){} }
 lpv('visit');
 var PRICE={30:555,60:888};
 var $=function(id){return document.getElementById(id)};
@@ -559,7 +574,7 @@ $('form').addEventListener('submit',function(e){
   if(!/^(05\d{8}|\+?9725\d{8})$/.test(phone)){m.className='msg err';m.textContent=ERR.phone;$('phone').focus();return}
   if(!st.at){m.className='msg err';m.textContent=ERR.slot;return}
   st.busy=true;$('go').disabled=true;m.textContent='שומרת לך את השעה…';
-  var body={len:st.len,at:st.at,name:name,phone:phone,src:SRC,consent:$('consent').checked,consent_text:$('ctext').textContent,hp:document.querySelector('.hp').value};
+  var body={len:st.len,at:st.at,name:name,phone:phone,src:SRC,consent:$('consent').checked,consent_text:$('ctext').textContent,hp:document.querySelector('.hp').value,v:V,note:V==='a'?$('whatt').value.trim().slice(0,300):''};
   var req=TEST?new Promise(function(r){setTimeout(function(){r({ok:true,held:true,code:'TEST',he:st.he,amount:PRICE[st.len],pay:null})},500)})
     :fetch(API+'?a=hold',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json().catch(function(){return {ok:false,error:r.status==429?'rate':'closed'}})});
   req.then(function(j){
