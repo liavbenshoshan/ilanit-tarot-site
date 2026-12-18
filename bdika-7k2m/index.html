@@ -578,11 +578,12 @@ function show(sl){
 }
 /* כפתורי ההזמנה (18.12): השעה הפנויה הקרובה, נבחרת בנגיעה אחת */
 function hero(sl){var s=sl.filter(function(x){return !x.no})[0];if(!s)return;st.hero=s;
-  var d=new Date(s.at),n=new Date();n.setHours(0,0,0,0);var dd=Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-n)/864e5);
-  var when=dd==0?'להיום':dd==1?'למחר':'ל'+s.he.split(', ')[0];
+  /* היום ומחר לפי שעון ישראל, לא לפי הטלפון */
+  var il=function(t){try{return new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Jerusalem',day:'numeric',month:'numeric'}).format(t).replace('/','.')}catch(e){return ''}};
+  var dm=s.he.split(', ')[1],when=dm==il(new Date())?'להיום':dm==il(new Date(Date.now()+864e5))?'למחר':'ל'+s.he.split(', ')[0];
   document.querySelectorAll('.alt').forEach(function(a){a.hidden=false});
   document.querySelectorAll('.nb').forEach(function(a){
-    a.innerHTML='לקבוע '+when+' ב־'+s.he.split(', ').pop()+'<small>חצי שעה 555 ₪'+(s.tel?' · בטלפון':'')+' · נגיעה אחת והשעה שלך</small>';
+    a.innerHTML='לקבוע '+when+' ב־'+s.he.split(', ').pop()+'<small>חצי שעה 555 ₪'+(s.tel?' · בטלפון':' · בנגיעה אחת')+'</small>';
     a.addEventListener('click',function(e){e.preventDefault();px('trackCustom','NearSlot');
       if(st.len!=30){var o=document.querySelector('.opt[data-len="30"]');if(o)o.click()}
       var p=s.he.split(', ');
