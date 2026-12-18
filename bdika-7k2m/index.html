@@ -296,6 +296,7 @@ footer a,footer .name{color:#2B0A5E}footer .logo{background:#2B0A5E}
 .form label.f{font-size:17px}.cons{font-size:15.5px}.sum{font-size:17px}.msg,.cta-note{font-size:16px}.legal{font-size:15px}.what p{font-size:16px}.what small{font-size:15px}.what label{font:800 25px var(--D)}
 .qa summary{font:700 21px/1.3 var(--D)}.qa p{font-size:18px;line-height:1.55}.cap span{font-size:18px}footer{font-size:16px}
 .scene .near{font-size:18px}.scene .near b{font:700 25px var(--D)}
+.alt{display:block;text-align:center;font:600 17px var(--T);color:#FFE7A8;margin-top:12px;text-decoration:underline;text-underline-offset:4px}
 </style>
 </head>
 <body>
@@ -307,7 +308,8 @@ footer a,footer .name{color:#2B0A5E}footer .logo{background:#2B0A5E}
   <h1>בבוקר החלטת לעזוב.<br>בערב הוא כתב <b>״ישנה?״</b></h1>
   <div class="world"><div class="shade"></div><div class="card" data-card="a"><i style="transform:translateZ(-1.5px)"></i><i style="transform:translateZ(-0.5px)"></i><i style="transform:translateZ(0.5px)"></i><i style="transform:translateZ(1.5px)"></i><div class="f"><img src="media/k_moon.webp" alt="קלף הירח" width="720" height="1240"><img src="media/k_priestess.webp" alt=""></div><div class="f b"><img src="media/k_back.webp" alt="" width="720" height="1240"></div></div></div>
   <figure class="proof1"><img src="media/w_top.jpg" alt="ממליצה בחום על ייעוץ אישי. לי אישית אילנית עשתה שינוי גדול לטובה בחיי" width="679" height="250"><figcaption>מהוואטסאפ שלי, ככה זה הגיע</figcaption></figure>
-  <a class="cta big" href="#book" data-go>לבחור שעה לפגישה<small>חצי שעה 555 ₪ · שעה 888 ₪</small></a>
+  <a class="cta big nb" href="#book" data-go>לבחור שעה לפגישה<small>חצי שעה 555 ₪ · שעה 888 ₪</small></a>
+  <a class="alt" href="#book" data-go hidden>יום אחר, או פגישה של שעה</a>
 </header>
 
 <section class="said">
@@ -373,7 +375,8 @@ footer a,footer .name{color:#2B0A5E}footer .logo{background:#2B0A5E}
 <section class="scene b" data-sky="b">
   <h2 class="up">שעה אחת<br>בלי לחכות לו.</h2><p class="near" hidden>השעה הפנויה הקרובה:<b></b></p>
   <div class="world"><div class="shade"></div><div class="card" data-card="b"><i style="transform:translateZ(-1.5px)"></i><i style="transform:translateZ(-0.5px)"></i><i style="transform:translateZ(0.5px)"></i><i style="transform:translateZ(1.5px)"></i><div class="f"><img src="media/k_empress.webp" alt="קלף הקיסרית" width="720" height="1240"></div><div class="f b"><img src="media/k_back.webp" alt="" width="720" height="1240"></div></div></div>
-  <a class="cta big" href="#book" data-go>לבחור שעה לפגישה<small>חצי שעה 555 ₪ · שעה 888 ₪</small></a>
+  <a class="cta big nb" href="#book" data-go>לבחור שעה לפגישה<small>חצי שעה 555 ₪ · שעה 888 ₪</small></a>
+  <a class="alt" href="#book" data-go hidden>יום אחר, או פגישה של שעה</a>
 </section>
 
 <section class="book" id="book" data-sky="k">
@@ -454,7 +457,8 @@ footer a,footer .name{color:#2B0A5E}footer .logo{background:#2B0A5E}
 <section class="scene c" data-sky="c">
   <h2 class="up">הוא עוד יכתוב.<br>מה תעני לו?</h2>
   <div class="world"><div class="shade"></div><div class="card" data-card="c"><i style="transform:translateZ(-1.5px)"></i><i style="transform:translateZ(-0.5px)"></i><i style="transform:translateZ(0.5px)"></i><i style="transform:translateZ(1.5px)"></i><div class="f"><img src="media/k_sun_card.webp" alt="קלף השמש" width="720" height="1240"></div><div class="f b"><img src="media/k_back.webp" alt="" width="720" height="1240"></div></div></div>
-  <a class="cta big" href="#book" data-go>לבחור שעה לפגישה<small>חצי שעה 555 ₪ · שעה 888 ₪</small></a>
+  <a class="cta big nb" href="#book" data-go>לבחור שעה לפגישה<small>חצי שעה 555 ₪ · שעה 888 ₪</small></a>
+  <a class="alt" href="#book" data-go hidden>יום אחר, או פגישה של שעה</a>
 </section>
 
 <section class="wa">
@@ -532,7 +536,8 @@ function unlock(e){
 document.querySelectorAll('.qa details').forEach(function(d){d.addEventListener('toggle',function(){if(d.open)px('trackCustom','Question',{q:d.querySelector('summary').textContent})})});
 
 /* השעה הפנויה הקרובה, מהיומן האמיתי */
-function near(sl){if(!sl.length)return;sl.sort(function(a,b){return new Date(a.at)-new Date(b.at)});
+function fut(sl){var t=Date.now()+36e5;return sl.filter(function(s){return new Date(s.at).getTime()>t})}
+function near(sl){sl=fut(sl).filter(function(s){return !s.no});if(!sl.length)return;sl.sort(function(a,b){return new Date(a.at)-new Date(b.at)});
   document.querySelectorAll('.near').forEach(function(p){p.hidden=false;p.querySelector('b').textContent=sl[0].he})}
 if(TEST)near(demoSlots(30).concat(demoSlots(60)));
 else Promise.all([30,60].map(function(l){return fetch(API+'?a=slots&len='+l).then(function(r){return r.json()}).then(function(j){return j.slots||[]}).catch(function(){return []})})).then(function(a){near(a[0].concat(a[1]))});
@@ -562,7 +567,7 @@ function load(){
     $('slots').innerHTML='<p class="empty">היומן לא נטען. נסי שוב בעוד רגע, או כתבי לי בוואטסאפ.</p>'})
 }
 function show(sl){
-  st.slots=sl;var byDay={},order=[];
+  sl=fut(sl);st.slots=sl;if(st.len==30&&!st.hero)hero(sl);var byDay={},order=[];
   sl.forEach(function(s){var k=s.he.split(', ').slice(0,2).join(', ');if(!byDay[k]){byDay[k]=[];order.push(k)}byDay[k].push(s)});
   if(!sl.some(function(s){return !s.no})){$('slots').innerHTML='<p class="empty">אין שעות פנויות בשבועיים הקרובים. כתבי לי בוואטסאפ, ואמצא לך זמן.</p>';return}
   var days=$('days');days.innerHTML='';
@@ -571,11 +576,24 @@ function show(sl){
     b.onclick=function(){days.querySelectorAll('.day').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');times(byDay[k])};days.appendChild(b)});
   times(byDay[order[0]]);
 }
+/* כפתורי ההזמנה (18.12): השעה הפנויה הקרובה, נבחרת בנגיעה אחת */
+function hero(sl){var s=sl.filter(function(x){return !x.no})[0];if(!s)return;st.hero=s;
+  var d=new Date(s.at),n=new Date();n.setHours(0,0,0,0);var dd=Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-n)/864e5);
+  var when=dd==0?'להיום':dd==1?'למחר':'ל'+s.he.split(', ')[0];
+  document.querySelectorAll('.alt').forEach(function(a){a.hidden=false});
+  document.querySelectorAll('.nb').forEach(function(a){
+    a.innerHTML='לקבוע '+when+' ב־'+s.he.split(', ').pop()+'<small>חצי שעה 555 ₪'+(s.tel?' · בטלפון':'')+' · נגיעה אחת והשעה שלך</small>';
+    a.addEventListener('click',function(e){e.preventDefault();px('trackCustom','NearSlot');
+      if(st.len!=30){var o=document.querySelector('.opt[data-len="30"]');if(o)o.click()}
+      var p=s.he.split(', ');
+      [].forEach.call($('days').querySelectorAll('.day'),function(b){if(b.textContent==p[0].replace('יום ','')+p[1])b.click()});
+      var b=$('slots').querySelector('.slot[data-at="'+s.at+'"]');if(b)b.click();else $('book').scrollIntoView({behavior:'smooth'})})});
+}
 function times(list){
   var box=$('slots');box.innerHTML='';
   list.forEach(function(s){var b=document.createElement('button');b.type='button';b.className='slot';
     if(s.no){b.className='slot no';b.disabled=true;b.innerHTML='<i aria-hidden="true">✕</i><b>'+s.he.split(', ').pop()+'</b><span>לא פנוי</span>';box.appendChild(b);return}
-    b.innerHTML=s.he.split(', ').pop()+'<span>'+(s.tel?'בטלפון':st.len==30?'חצי שעה':'שעה')+'</span>';b.setAttribute('aria-pressed',s.at===st.at?'true':'false');
+    b.dataset.at=s.at;b.innerHTML=s.he.split(', ').pop()+'<span>'+(s.tel?'בטלפון':st.len==30?'חצי שעה':'שעה')+'</span>';b.setAttribute('aria-pressed',s.at===st.at?'true':'false');
     b.onclick=function(){box.querySelectorAll('.slot').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');
       if(!st.picked){st.picked=true;px('track','AddToCart',{value:PRICE[st.len],currency:'ILS',content_name:'meeting_'+st.len})}
       if(!st.lpvPick){st.lpvPick=true;lpv('pick')}
