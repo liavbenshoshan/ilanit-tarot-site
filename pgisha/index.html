@@ -296,9 +296,23 @@ footer a,footer .name{color:#2B0A5E}footer .logo{background:#2B0A5E}
 .form label.f{font-size:17px}.cons{font-size:15.5px}.sum{font-size:17px}.msg,.cta-note{font-size:16px}.legal{font-size:15px}.what p{font-size:16px}.what small{font-size:15px}.what label{font:800 25px var(--D)}
 .qa summary{font:700 21px/1.3 var(--D)}.qa p{font-size:18px;line-height:1.55}.cap span{font-size:18px}footer{font-size:16px}
 .scene .near{font-size:18px}.scene .near b{font:700 25px var(--D)}
+/* 18.12: לוח השעות נפתח מעל הדף בנגיעה בכפתור, בלי גלילה */
+.sheet{position:fixed;inset:0;z-index:60;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:0 16px 48px;background:linear-gradient(180deg,#2A0B70 0,#3D1192 45%,#6A1FA6);animation:shUp .34s cubic-bezier(.2,.8,.2,1)}
+.sheet[hidden]{display:none}
+@keyframes shUp{from{transform:translateY(28px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.sheet{animation:none}}
+.sheet #shin{max-width:480px;margin:0 auto}
+.sh-top{position:sticky;top:0;z-index:2;max-width:480px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:16px 2px 12px;background:linear-gradient(#2A0B70 78%,rgba(42,11,112,0))}
+.sh-top b{font:800 36px/1.05 var(--D);color:#FFE7A8}
+.sh-top .x{flex:none;width:46px;height:46px;border:0;border-radius:50%;background:rgba(255,236,190,.14);color:#FFF3D6;font:700 20px var(--T);cursor:pointer}
+.sh-top .x:active{transform:scale(.94)}
+.sheet .opt{padding:12px 10px}.sheet .opt img,.sheet .opt small{display:none}
+.sheet .what{margin-bottom:14px}.sheet .diary{margin-top:14px}
+html.shon,html.shon body{overflow:hidden}
 </style>
 </head>
 <body>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="shh"><div class="sh-top"><b id="shh">בוחרים שעה.</b><button type="button" class="x" id="shx" aria-label="לסגור ולחזור לדף">✕</button></div><div id="shin"></div></div>
 <canvas id="sky" aria-hidden="true"></canvas>
 <div class="page">
 
@@ -383,6 +397,7 @@ footer a,footer .name{color:#2B0A5E}footer .logo{background:#2B0A5E}
     <li>חצי שעה או שעה, אצלי ברחובות או בטלפון. שואלים מה שרוצים.</li>
     <li>משלמים מראש, וזה אותו דבר לכולן. הזמן שלי שמור רק לך.</li>
   </ul>
+  <div id="bk">
   <div class="what" id="what" hidden>
     <label for="whatt">מה קרה?</label>
     <p>שורה אחת, במילים שלך. אני קוראת את זה לפני שנדבר.</p>
@@ -426,6 +441,7 @@ footer a,footer .name{color:#2B0A5E}footer .logo{background:#2B0A5E}
     </form>
 
     <div class="done" id="done" hidden></div>
+  </div>
   </div>
 </section>
 
@@ -686,7 +702,16 @@ if('IntersectionObserver' in window){
   var dock=document.querySelector('.dock'),on=new Set(),io2=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?on.add(e.target):on.delete(e.target)});dock.classList.toggle('in',on.size===0)},{threshold:0});
   document.querySelectorAll('.page .cta[data-go],#book,.wa,footer,.film').forEach(function(e){io2.observe(e)});
 }
-document.querySelectorAll('[data-go]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();document.getElementById('book').scrollIntoView({behavior:still?'auto':'smooth',block:'start'})})});
+/* 18.12: הכפתור פותח את לוח השעות מעל הדף. סגירה (או "אחורה" בטלפון) מחזירה אותו למקומו בדף */
+(function(){var sh=document.getElementById('sheet'),inn=document.getElementById('shin'),bk=document.getElementById('bk'),home=bk.parentNode,mark=document.createComment('bk'),y=0,on=false;
+  home.insertBefore(mark,bk);
+  function open(){if(on)return;on=true;y=scrollY;inn.appendChild(bk);sh.hidden=false;sh.scrollTop=0;document.documentElement.classList.add('shon');try{history.pushState({sh:1},'')}catch(e){}document.getElementById('shx').focus({preventScroll:true})}
+  function close(back){if(!on)return;on=false;home.insertBefore(bk,mark);sh.hidden=true;document.documentElement.classList.remove('shon');scrollTo(0,y);if(!back)try{history.back()}catch(e){}}
+  document.getElementById('shx').addEventListener('click',function(){close(false)});
+  addEventListener('popstate',function(){close(true)});
+  addEventListener('keydown',function(e){if(e.key==='Escape')close(false)});
+  document.querySelectorAll('[data-go]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();open()})});
+})();
 })();
 </script>
 </body>
