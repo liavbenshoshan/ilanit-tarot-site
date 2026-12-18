@@ -7,12 +7,9 @@
 <meta name="description" content="פגישה אישית עם אילנית בן שושן. חצי שעה או שעה, בוחרים שעה ומשלמים.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#14063F">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Karantina:wght@700&family=Heebo:wght@400;500;600;700;800;900&display=swap">
 <style>
 :root{--ink:#140A24;--royal:#3A1078;--violet:#6A2BD9;--gold:#E8BE4F;--goldD:#8A6418;--cream:#FBF6EC;--lil:#C4A8FF;--green:#25D366;--greenT:#06301A;
---D:'Heebo',sans-serif;--T:'Heebo',sans-serif;--spring:cubic-bezier(.34,1.56,.64,1)}
+--D:Galil,Savyon,Arial,sans-serif;--T:Savyon,Arial,sans-serif;--spring:cubic-bezier(.34,1.56,.64,1)}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{background:var(--ink)}
 body{font-family:var(--T);color:var(--cream);background:var(--ink) url(media/velvet.jpg) center top/cover fixed;min-height:100vh}
@@ -185,7 +182,7 @@ html{background:#14063F;scroll-behavior:auto;scroll-padding-top:16px}
 body{background:linear-gradient(in oklab,#14063F,#4A1290 45%,#8E1F8A 80%,#FFB465) fixed;overflow-x:hidden}
 .page{background:none;position:relative;z-index:1;box-shadow:none!important}
 #sky{position:fixed;left:0;top:0;width:100vw;height:100lvh;z-index:0;pointer-events:none;display:block}
-.h{font-family:'Karantina','Heebo',sans-serif;font-weight:700;letter-spacing:0;line-height:.88}
+.h{font-family:var(--D);font-weight:700;letter-spacing:0;line-height:.88}
 .hear,.first,.book,.ask,.wa,footer{background:none}
 .name{font-weight:500;color:#F3DFA6}
 /* קלף */
@@ -203,14 +200,14 @@ body{background:linear-gradient(in oklab,#14063F,#4A1290 45%,#8E1F8A 80%,#FFB465
 .top{min-height:100svh;display:flex;flex-direction:column;align-items:center;text-align:center;padding:max(14px,env(safe-area-inset-top)) 20px max(18px,env(safe-area-inset-bottom));--ch:clamp(230px,calc(100svh - 372px),520px)}
 .top .logo{height:clamp(44px,7svh,64px)}
 .top .name{margin-top:6px;font-size:15px}
-.top h1{font:700 min(18.6vw,84px)/.84 'Karantina','Heebo',sans-serif;color:#FFE7A8;margin:clamp(8px,1.6svh,18px) 0 clamp(16px,2.6svh,30px);white-space:nowrap;text-wrap:balance}
+.top h1{font:700 min(18.6vw,84px)/.84 var(--D);color:#FFE7A8;margin:clamp(8px,1.6svh,18px) 0 clamp(16px,2.6svh,30px);white-space:nowrap;text-wrap:balance}
 .top .cta.big{margin-top:auto}
 .cta{background:linear-gradient(180deg,#FFE39A,#E9B94B);color:#240858;box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 12px 34px -10px rgba(20,0,60,.55);touch-action:manipulation}
 .cta.big{border-radius:26px;margin-top:34px}
 .cta small{opacity:.9;font-weight:600}
 /* סרטון */
 .hear{padding:min(22vw,96px) 20px 30px;text-align:center}
-.say,.hear h2,.first h2,.book h2,.ask h2,.scene h2{font:700 min(17.4vw,80px)/.86 'Karantina','Heebo',sans-serif;color:#FFE7A8}
+.say,.hear h2,.first h2,.book h2,.ask h2,.scene h2{font:700 min(17.4vw,80px)/.86 var(--D);color:#FFE7A8}
 .hear h2{margin-bottom:28px;font-size:min(14.6vw,66px);line-height:.9;white-space:nowrap}
 .film{width:min(100%,calc(74svh*9/16))!important;margin-inline:auto;border-radius:30px;box-shadow:0 0 0 1px rgba(255,240,205,.28),0 40px 90px -30px rgba(10,0,40,.75)}
 .cap{bottom:26px;left:62px;right:62px}.cap span{color:#FFF6DF;background:rgba(22,6,60,.78);font-size:17px}
@@ -221,7 +218,7 @@ body{background:linear-gradient(in oklab,#14063F,#4A1290 45%,#8E1F8A 80%,#FFB465
 .first{padding:min(34vw,150px) 24px min(20vw,90px)}
 .first ol{margin-top:34px;gap:30px}
 .first li{padding-right:62px;font-size:18px;color:#EADFFF}.first li b{color:#FFE7A8;font-size:23px}
-.first li:before{font:700 74px/.72 'Karantina',sans-serif;color:#FFE7A8}
+.first li:before{font:700 74px/.72 var(--D);color:#FFE7A8}
 /* סצנת קלף */
 .scene{padding:min(26vw,110px) 20px min(34vw,150px);text-align:center;--ch:min(56svh,118vw,560px)}
 .scene .near{color:#FFF3D6;margin:14px 0 0;font-size:17px}.scene .near b{color:#FFE7A8;font-size:23px}
@@ -254,7 +251,7 @@ footer a,footer .name{color:#2B0A5E}footer .logo{background:#2B0A5E}
 .test{top:auto;bottom:4px;left:4px;font-size:10px;opacity:.8}
 .top h1{font-size:min(14.2vw,66px);white-space:nowrap;line-height:.92}
 .tell{padding:min(26vw,120px) 22px 0;text-align:center}
-.tell h2{font:700 min(17.4vw,80px)/.86 'Karantina','Heebo',sans-serif;color:#FFE7A8;margin-bottom:26px;white-space:nowrap}
+.tell h2{font:700 min(17.4vw,80px)/.86 var(--D);color:#FFE7A8;margin-bottom:26px;white-space:nowrap}
 .tell h2.b{margin:44px 0 18px;font-size:min(15vw,68px)}
 .tell p{font:500 20px/1.5 var(--T);color:#FBF3FF;margin:0 0 20px}
 .tell p.last{font-weight:700;color:#fff}
@@ -276,6 +273,29 @@ footer a,footer .name{color:#2B0A5E}footer .logo{background:#2B0A5E}
 .what textarea{width:100%;min-height:74px;resize:vertical;border:0;border-bottom:2px solid rgba(58,16,120,.3);background:transparent;padding:6px 2px;font:600 18px/1.45 var(--T);color:var(--ink);border-radius:0}
 .what textarea:focus{outline:none;border-bottom-color:var(--goldD)}
 .what small{display:block;margin-top:8px;font:500 13px var(--T);color:#6b5a3e}
+@font-face{font-family:Savyon;font-weight:400;font-display:swap;src:url(https://ilanit-cosmos.liavbenshoshan2211.workers.dev/vendor/fup/savyon-Regular.woff2) format("woff2")}
+@font-face{font-family:Savyon;font-weight:500;font-display:swap;src:url(https://ilanit-cosmos.liavbenshoshan2211.workers.dev/vendor/fup/savyon-Medium.woff2) format("woff2")}
+@font-face{font-family:Savyon;font-weight:600;font-display:swap;src:url(https://ilanit-cosmos.liavbenshoshan2211.workers.dev/vendor/fup/savyon-SemiBold.woff2) format("woff2")}
+@font-face{font-family:Savyon;font-weight:700;font-display:swap;src:url(https://ilanit-cosmos.liavbenshoshan2211.workers.dev/vendor/fup/savyon-Bold.woff2) format("woff2")}
+@font-face{font-family:Savyon;font-weight:800;font-display:swap;src:url(https://ilanit-cosmos.liavbenshoshan2211.workers.dev/vendor/fup/savyon-ExtraBold.woff2) format("woff2")}
+@font-face{font-family:Galil;font-weight:700;font-display:swap;src:url(https://ilanit-cosmos.liavbenshoshan2211.workers.dev/vendor/fup/galil-Bold.woff2) format("woff2")}
+@font-face{font-family:Galil;font-weight:800;font-display:swap;src:url(https://ilanit-cosmos.liavbenshoshan2211.workers.dev/vendor/fup/galil-ExtraBold.woff2) format("woff2")}
+
+/* 17.12 (Liav): the fonts he bought, same colours. Galil = headlines and prices, Savyon = everything she reads */
+.h,.say,.hear h2,.first h2,.book h2,.ask h2,.scene h2,.said h2,.tell h2{font:800 min(11.4vw,54px)/1.06 var(--D);letter-spacing:-.01em;white-space:normal;text-wrap:balance}
+.tell h2.b{font-size:min(9.6vw,45px);line-height:1.1}.hear h2,.said h2{font-size:min(11.4vw,54px)}
+.top h1{font:700 min(7.6vw,35px)/1.2 var(--D);letter-spacing:0;white-space:normal;color:#FFF3D6;margin:clamp(8px,1.6svh,16px) 0 clamp(10px,2svh,22px)}
+.top h1 b{display:block;font:800 min(23vw,108px)/.98 var(--D);color:#FFE7A8;letter-spacing:-.02em}
+.top{--ch:clamp(200px,calc(100svh - 488px),450px)}
+.cta{font:800 21px/1.2 var(--T)}.cta.big{font:800 23px/1.2 var(--D);border-radius:22px}.cta.big small{font:600 17px/1.3 var(--T);margin-top:3px}.dock .cta{font:800 20px var(--D);border-radius:20px}
+.top .name,.name{font:500 16px var(--T)}.proof1 figcaption{font-size:15px}.said .note{font-size:16px}
+.tell p{font-size:min(4.9vw,20.5px);line-height:1.55;text-wrap:balance}.tell p.last{font-size:21.5px}
+.first li{font-size:18.5px;line-height:1.5}.first li b{font:700 24px/1.25 var(--D)}.first li:before{font:800 56px/.9 var(--D)}
+.vals li{font-size:18px}.opt b{font:800 26px/1.1 var(--D)}.opt .p{font:700 30px/1.15 var(--D)}.opt small{font-size:15.5px;line-height:1.4}.lenq{font-size:18px}
+.diary .lbl{font-size:17px;letter-spacing:0}.day{font-size:17px}.day small{font-size:15px}.slot{font:700 22px/1.1 var(--D)}.slot span{font-size:14px}.empty{font-size:17px}
+.form label.f{font-size:17px}.cons{font-size:15.5px}.sum{font-size:17px}.msg,.cta-note{font-size:16px}.legal{font-size:15px}.what p{font-size:16px}.what small{font-size:15px}.what label{font:800 25px var(--D)}
+.qa summary{font:700 21px/1.3 var(--D)}.qa p{font-size:18px;line-height:1.55}.cap span{font-size:18px}footer{font-size:16px}
+.scene .near{font-size:18px}.scene .near b{font:700 25px var(--D)}
 </style>
 </head>
 <body>
@@ -284,7 +304,7 @@ footer a,footer .name{color:#2B0A5E}footer .logo{background:#2B0A5E}
 
 <header class="top" data-sky="a">
   <div class="logo" role="img" aria-label="הלוגו של אילנית בן שושן"></div><p class="name">אילנית בן שושן · קלפי טארוט מאז 1990</p>
-  <h1>בבוקר החלטת לעזוב.<br>בערב הוא כתב ״ישנה?״</h1>
+  <h1>בבוקר החלטת לעזוב.<br>בערב הוא כתב <b>״ישנה?״</b></h1>
   <div class="world"><div class="shade"></div><div class="card" data-card="a"><i style="transform:translateZ(-1.5px)"></i><i style="transform:translateZ(-0.5px)"></i><i style="transform:translateZ(0.5px)"></i><i style="transform:translateZ(1.5px)"></i><div class="f"><img src="media/k_moon.webp" alt="קלף הירח" width="720" height="1240"><img src="media/k_priestess.webp" alt=""></div><div class="f b"><img src="media/k_back.webp" alt="" width="720" height="1240"></div></div></div>
   <figure class="proof1"><img src="media/w_top.jpg" alt="ממליצה בחום על ייעוץ אישי. לי אישית אילנית עשתה שינוי גדול לטובה בחיי" width="679" height="250"><figcaption>מהוואטסאפ שלי, ככה זה הגיע</figcaption></figure>
   <a class="cta big" href="#book" data-go>לבחור שעה לפגישה<small>חצי שעה 555 ₪ · שעה 888 ₪</small></a>
