@@ -507,6 +507,12 @@ var V=Q.get('v')==='a'||Q.get('v')==='b'?Q.get('v'):null;try{V=V||localStorage.g
 if(V==='a')document.getElementById('what').hidden=false;
 function lpv(step){ if(TEST||location.pathname.indexOf('/bdika')===0) return; try{ fetch(API+'?a=visit',{method:'POST',keepalive:true,headers:{'content-type':'text/plain'},body:JSON.stringify({src:SRC,step:step,v:V})}).catch(function(){}) }catch(e){} }
 lpv('visit');
+/* 18.12 גלילה וזמן: 25/50/75 אחוז ו־10 שניות, פעם אחת לכל כניסה, בלי שינוי במראה */
+(function(){var sent={},T0=Date.now();function hit(k){if(!sent[k]){sent[k]=1;lpv(k)}}
+function sc(){if(document.documentElement.classList.contains('shon'))return;var d=document.documentElement,m=d.scrollHeight-innerHeight;if(m<=0)return;var p=scrollY/m;if(p>=.25)hit('s25');if(p>=.5)hit('s50');if(p>=.75)hit('s75');if(sent.s75)removeEventListener('scroll',sc)}
+addEventListener('scroll',sc,{passive:true});
+var tt=setTimeout(function(){if(document.visibilityState!=='hidden')hit('t10');else document.addEventListener('visibilitychange',function v(){if(document.visibilityState==='visible'){hit('t10');document.removeEventListener('visibilitychange',v)}})},10000);
+window.__lpvSent=sent;})();
 var PRICE={30:555,60:888};
 var $=function(id){return document.getElementById(id)};
 var st={len:null,at:null,he:null,slots:[],day:null,busy:false};
