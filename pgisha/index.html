@@ -565,7 +565,7 @@ document.querySelectorAll('.qa details').forEach(function(d){d.addEventListener(
 function near(sl){if(!sl.length)return;sl.sort(function(a,b){return new Date(a.at)-new Date(b.at)});
   document.querySelectorAll('.near').forEach(function(p){p.hidden=false;p.querySelector('b').textContent=sl[0].he})}
 if(TEST)near(demoSlots(30).concat(demoSlots(60)));
-else Promise.all([30,60].map(function(l){return fetch(API+'?a=slots&len='+l).then(function(r){return r.json()}).then(function(j){return j.slots||[]}).catch(function(){return []})})).then(function(a){near(a[0].concat(a[1]))});
+else Promise.all([30,60].map(function(l){return fetch(API+'?a=slots&len='+l+(SRC?'&src='+encodeURIComponent(SRC):'')).then(function(r){return r.json()}).then(function(j){return j.slots||[]}).catch(function(){return []})})).then(function(a){near(a[0].concat(a[1]))});
 
 /* בחירת אורך */
 document.querySelectorAll('.opt').forEach(function(o){o.addEventListener('click',function(){
@@ -587,7 +587,7 @@ function load(){
   var dia=$('diary');dia.hidden=false;$('done').hidden=true;$('pick').hidden=false;
   $('days').innerHTML='';$('slots').innerHTML='<p class="empty">טוענת את היומן…</p>';
   if(TEST){setTimeout(function(){show(demoSlots(st.len))},250);return}
-  fetch(API+'?a=slots&all=1&len='+st.len).then(function(r){return r.json()}).then(function(j){
+  fetch(API+'?a=slots&all=1&len='+st.len+(SRC?'&src='+encodeURIComponent(SRC):'')).then(function(r){return r.json()}).then(function(j){
     if(!j.ok)throw 0;show(j.slots||[])}).catch(function(){
     $('slots').innerHTML='<p class="empty">היומן לא נטען. נסי שוב בעוד רגע, או כתבי לי בוואטסאפ.</p>'})
 }
