@@ -317,6 +317,10 @@ html.shon,html.shon body{overflow:hidden}
 .near b,.scene .near b{font-weight:800}
 .tell p{font-weight:400}
 :root{--lil:#F6D98A}.said h2{color:#F2C94C}
+/* 21.12 Liav: her face on the first screen (her approved profile photo), price only after the value; room for the guarantee next to the price */
+.top .face{width:clamp(86px,13svh,124px);height:auto;aspect-ratio:1;border-radius:50%;display:block;margin:0 auto;filter:drop-shadow(0 8px 18px rgba(40,2,50,.45))}
+.top{--ch:clamp(200px,calc(100svh - 500px),450px)}
+.guar{margin:14px auto 0;max-width:34ch;font:600 16px/1.5 var(--T);color:#F6D98A;text-align:center}
 </style>
 </head>
 <body>
@@ -325,11 +329,11 @@ html.shon,html.shon body{overflow:hidden}
 <div class="page">
 
 <header class="top" data-sky="a">
-  <div class="logo" role="img" aria-label="הלוגו של אילנית בן שושן"></div><p class="name">אילנית בן שושן · קלפי טארוט מאז 1990</p>
+  <img class="face" src="media/ilanit.webp" alt="אילנית בן שושן" width="360" height="360"><p class="name">אילנית בן שושן · קלפי טארוט מאז 1990</p>
   <h1>בבוקר החלטת לעזוב.<br>בערב הוא כתב <b>״ישנה?״</b></h1>
   <div class="world"><div class="shade"></div><div class="card" data-card="a"><i style="transform:translateZ(-1.5px)"></i><i style="transform:translateZ(-0.5px)"></i><i style="transform:translateZ(0.5px)"></i><i style="transform:translateZ(1.5px)"></i><div class="f"><img src="media/k_moon.webp" alt="קלף הירח" width="720" height="1240"><img src="media/k_priestess.webp" alt=""></div><div class="f b"><img src="media/k_back.webp" alt="" width="720" height="1240"></div></div></div>
   <figure class="proof1"><img src="media/w_top.jpg" alt="ממליצה בחום על ייעוץ אישי. לי אישית אילנית עשתה שינוי גדול לטובה בחיי" width="679" height="250"><figcaption>מהוואטסאפ שלי, ככה זה הגיע</figcaption></figure>
-  <a class="cta big" href="#book" data-go>לבחור שעה לפגישה<small>חצי שעה 555 ₪ · שעה 888 ₪</small></a>
+  <a class="cta big" href="#book" data-go>לבחור שעה לפגישה</a>
 </header>
 
 <section class="said">
@@ -425,6 +429,7 @@ html.shon,html.shon body{overflow:hidden}
       <small>לשאלה אחת או שתיים. בטלפון או בווידאו. מ־20:00 בטלפון בלבד.</small>
     </button>
   </div>
+  <p class="guar" id="guar" hidden></p>
 
   <div class="diary" id="diary" hidden>
     <div id="pick">
@@ -502,10 +507,12 @@ var Q=new URLSearchParams(location.search);
 var TEST=!LIVE||Q.get('demo')==='1';
 /* התג נשלח בדיוק כמו שהוא בקישור. בלי תג נשלח ריק. הקטלוג מנוהל בקוסמוס, לא כאן */
 var SRC=(Q.get('src')||'').trim().slice(0,40);
+// 21.12 Sali: where the visit came from (the referring site's name only) and Meta's click mark, next to the link tag. Nothing about the visitor.
+var REF=(function(){try{return document.referrer?new URL(document.referrer).hostname:''}catch(e){return ''}})(), APP=/Instagram/.test(navigator.userAgent)?'ig':/FBAN|FBAV|FB_IAB/.test(navigator.userAgent)?'fb':'', FBC=(Q.get('fbclid')||'').slice(0,500);
 /* ניסוי "מה קרה?" (15.12): חצי מהכניסות רואות את השורה. ?v=a או ?v=b מכריח גרסה */
 var V=Q.get('v')==='a'||Q.get('v')==='b'?Q.get('v'):null;try{V=V||localStorage.getItem('lp_v')}catch(e){}if(V!=='a'&&V!=='b')V=Math.random()<.5?'a':'b';try{localStorage.setItem('lp_v',V)}catch(e){}
 if(V==='a')document.getElementById('what').hidden=false;
-function lpv(step){ if(TEST||location.pathname.indexOf('/bdika')===0) return; try{ fetch(API+'?a=visit',{method:'POST',keepalive:true,headers:{'content-type':'text/plain'},body:JSON.stringify({src:SRC,step:step,v:V})}).catch(function(){}) }catch(e){} }
+function lpv(step){ if(TEST||location.pathname.indexOf('/bdika')===0) return; try{ fetch(API+'?a=visit',{method:'POST',keepalive:true,headers:{'content-type':'text/plain'},body:JSON.stringify({src:SRC,step:step,v:V,ref:REF,app:APP,fbc:FBC})}).catch(function(){}) }catch(e){} }
 lpv('visit');
 /* 18.12 גלילה וזמן: 25/50/75 אחוז ו־10 שניות, פעם אחת לכל כניסה, בלי שינוי במראה */
 (function(){var sent={},T0=Date.now();function hit(k){if(!sent[k]){sent[k]=1;lpv(k)}}
@@ -565,7 +572,7 @@ document.querySelectorAll('.qa details').forEach(function(d){d.addEventListener(
 function near(sl){if(!sl.length)return;sl.sort(function(a,b){return new Date(a.at)-new Date(b.at)});
   document.querySelectorAll('.near').forEach(function(p){p.hidden=false;p.querySelector('b').textContent=sl[0].he})}
 if(TEST)near(demoSlots(30).concat(demoSlots(60)));
-else Promise.all([30,60].map(function(l){return fetch(API+'?a=slots&len='+l).then(function(r){return r.json()}).then(function(j){return j.slots||[]}).catch(function(){return []})})).then(function(a){near(a[0].concat(a[1]))});
+else Promise.all([30,60].map(function(l){return fetch(API+'?a=slots&len='+l+(SRC?'&src='+encodeURIComponent(SRC):'')).then(function(r){return r.json()}).then(function(j){return j.slots||[]}).catch(function(){return []})})).then(function(a){near(a[0].concat(a[1]))});
 
 /* בחירת אורך */
 document.querySelectorAll('.opt').forEach(function(o){o.addEventListener('click',function(){
@@ -587,7 +594,7 @@ function load(){
   var dia=$('diary');dia.hidden=false;$('done').hidden=true;$('pick').hidden=false;
   $('days').innerHTML='';$('slots').innerHTML='<p class="empty">טוענת את היומן…</p>';
   if(TEST){setTimeout(function(){show(demoSlots(st.len))},250);return}
-  fetch(API+'?a=slots&all=1&len='+st.len).then(function(r){return r.json()}).then(function(j){
+  fetch(API+'?a=slots&all=1&len='+st.len+(SRC?'&src='+encodeURIComponent(SRC):'')).then(function(r){return r.json()}).then(function(j){
     if(!j.ok)throw 0;show(j.slots||[])}).catch(function(){
     $('slots').innerHTML='<p class="empty">היומן לא נטען. נסי שוב בעוד רגע, או כתבי לי בוואטסאפ.</p>'})
 }
