@@ -317,6 +317,10 @@ html.shon,html.shon body{overflow:hidden}
 .near b,.scene .near b{font-weight:800}
 .tell p{font-weight:400}
 :root{--lil:#F6D98A}.said h2{color:#F2C94C}
+/* 21.12 Liav: her face on the first screen (her approved profile photo), price only after the value; room for the guarantee next to the price */
+.top .face{width:clamp(86px,13svh,124px);height:auto;aspect-ratio:1;border-radius:50%;display:block;margin:0 auto;filter:drop-shadow(0 8px 18px rgba(40,2,50,.45))}
+.top{--ch:clamp(200px,calc(100svh - 500px),450px)}
+.guar{margin:14px auto 0;max-width:34ch;font:600 16px/1.5 var(--T);color:#F6D98A;text-align:center}
 </style>
 </head>
 <body>
@@ -325,11 +329,11 @@ html.shon,html.shon body{overflow:hidden}
 <div class="page">
 
 <header class="top" data-sky="a">
-  <div class="logo" role="img" aria-label="הלוגו של אילנית בן שושן"></div><p class="name">אילנית בן שושן · קלפי טארוט מאז 1990</p>
+  <img class="face" src="media/ilanit.webp" alt="אילנית בן שושן" width="360" height="360"><p class="name">אילנית בן שושן · קלפי טארוט מאז 1990</p>
   <h1>בבוקר החלטת לעזוב.<br>בערב הוא כתב <b>״ישנה?״</b></h1>
   <div class="world"><div class="shade"></div><div class="card" data-card="a"><i style="transform:translateZ(-1.5px)"></i><i style="transform:translateZ(-0.5px)"></i><i style="transform:translateZ(0.5px)"></i><i style="transform:translateZ(1.5px)"></i><div class="f"><img src="media/k_moon.webp" alt="קלף הירח" width="720" height="1240"><img src="media/k_priestess.webp" alt=""></div><div class="f b"><img src="media/k_back.webp" alt="" width="720" height="1240"></div></div></div>
   <figure class="proof1"><img src="media/w_top.jpg" alt="ממליצה בחום על ייעוץ אישי. לי אישית אילנית עשתה שינוי גדול לטובה בחיי" width="679" height="250"><figcaption>מהוואטסאפ שלי, ככה זה הגיע</figcaption></figure>
-  <a class="cta big" href="#book" data-go>לבחור שעה לפגישה<small>חצי שעה 555 ₪ · שעה 888 ₪</small></a>
+  <a class="cta big" href="#book" data-go>לבחור שעה לפגישה</a>
 </header>
 
 <section class="said">
@@ -425,6 +429,7 @@ html.shon,html.shon body{overflow:hidden}
       <small>לשאלה אחת או שתיים. בטלפון או בווידאו. מ־20:00 בטלפון בלבד.</small>
     </button>
   </div>
+  <p class="guar" id="guar" hidden></p>
 
   <div class="diary" id="diary" hidden>
     <div id="pick">
