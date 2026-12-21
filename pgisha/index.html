@@ -502,10 +502,12 @@ var Q=new URLSearchParams(location.search);
 var TEST=!LIVE||Q.get('demo')==='1';
 /* התג נשלח בדיוק כמו שהוא בקישור. בלי תג נשלח ריק. הקטלוג מנוהל בקוסמוס, לא כאן */
 var SRC=(Q.get('src')||'').trim().slice(0,40);
+// 21.12 Sali: where the visit came from (the referring site's name only) and Meta's click mark, next to the link tag. Nothing about the visitor.
+var REF=(function(){try{return document.referrer?new URL(document.referrer).hostname:''}catch(e){return ''}})(), APP=/Instagram/.test(navigator.userAgent)?'ig':/FBAN|FBAV|FB_IAB/.test(navigator.userAgent)?'fb':'', FBC=(Q.get('fbclid')||'').slice(0,500);
 /* ניסוי "מה קרה?" (15.12): חצי מהכניסות רואות את השורה. ?v=a או ?v=b מכריח גרסה */
 var V=Q.get('v')==='a'||Q.get('v')==='b'?Q.get('v'):null;try{V=V||localStorage.getItem('lp_v')}catch(e){}if(V!=='a'&&V!=='b')V=Math.random()<.5?'a':'b';try{localStorage.setItem('lp_v',V)}catch(e){}
 if(V==='a')document.getElementById('what').hidden=false;
-function lpv(step){ if(TEST||location.pathname.indexOf('/bdika')===0) return; try{ fetch(API+'?a=visit',{method:'POST',keepalive:true,headers:{'content-type':'text/plain'},body:JSON.stringify({src:SRC,step:step,v:V})}).catch(function(){}) }catch(e){} }
+function lpv(step){ if(TEST||location.pathname.indexOf('/bdika')===0) return; try{ fetch(API+'?a=visit',{method:'POST',keepalive:true,headers:{'content-type':'text/plain'},body:JSON.stringify({src:SRC,step:step,v:V,ref:REF,app:APP,fbc:FBC})}).catch(function(){}) }catch(e){} }
 lpv('visit');
 /* 18.12 גלילה וזמן: 25/50/75 אחוז ו־10 שניות, פעם אחת לכל כניסה, בלי שינוי במראה */
 (function(){var sent={},T0=Date.now();function hit(k){if(!sent[k]){sent[k]=1;lpv(k)}}
